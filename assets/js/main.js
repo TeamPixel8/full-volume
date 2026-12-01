@@ -270,17 +270,18 @@
         return;
       }
 
-      const data = Object.fromEntries(new FormData(form).entries());
-      if (data.botcheck) return; // honeypot ticked: not a person
-      Object.keys(data).forEach((key) => { if (data[key] === '') delete data[key]; });
+      const data = new FormData(form);
+      if (data.get('botcheck')) return; // honeypot ticked: not a person
+      Array.from(data.keys()).forEach((key) => { if (data.get(key) === '') data.delete(key); });
       submit.disabled = true;
       label.textContent = 'Sending…';
 
       try {
+        // Plain form post (no custom content type) so the browser sends it without a preflight.
         const res = await fetch(form.action, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(data),
+          headers: { Accept: 'application/json' },
+          body: data,
         });
         const result = await res.json().catch(() => ({}));
         if (!res.ok || result.success !== true) throw new Error(`Request failed: ${res.status}`);
