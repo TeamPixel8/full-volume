@@ -4,14 +4,21 @@
  * Receives the enquiry form and emails it to the Full Volume inbox via Resend
  * (https://resend.com). No dependencies; runs as a Vercel Node function.
  *
- * Required environment variables (Vercel → Project → Settings → Environment Variables):
- *   RESEND_API_KEY  API key from Resend
- *   CONTACT_TO      Inbox that receives enquiries (comma-separate for several)
- *   CONTACT_FROM    Verified sender, e.g. "Full Volume <hello@yourdomain.com>"
+ * Environment variables (Vercel → Project → Settings → Environment Variables):
+ *   RESEND_API_KEY  Required. API key from Resend.
+ *   CONTACT_TO      Optional. Inbox for enquiries; defaults to info@fullvolumelive.com.
+ *                   Comma-separate several addresses.
+ *   CONTACT_FROM    Optional. Sender; defaults to Resend's shared test sender, which
+ *                   only delivers to the address the Resend account was created with.
+ *                   Once fullvolumelive.com is verified in Resend, set this to e.g.
+ *                   "Full Volume <website@fullvolumelive.com>".
  *
- * Until all three are set the endpoint answers 503 and the form shows its
- * "couldn't send" message, so nothing is silently dropped.
+ * Until RESEND_API_KEY is set the endpoint answers 503 and the form tells the
+ * visitor to email the inbox directly, so nothing is silently dropped.
  */
+
+const DEFAULT_TO = 'info@fullvolumelive.com';
+const DEFAULT_FROM = 'Full Volume Website <onboarding@resend.dev>';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const SERVICES = new Set(['Brand Marketing', 'Events & Experiences', 'Talent Management', 'Not sure yet', '']);
@@ -65,9 +72,11 @@ module.exports = async function handler(req, res) {
     return res.status(422).json({ error: 'invalid_fields', fields: invalid });
   }
 
-  const { RESEND_API_KEY, CONTACT_TO, CONTACT_FROM } = process.env;
-  if (!RESEND_API_KEY || !CONTACT_TO || !CONTACT_FROM) {
-    console.error('[contact] Missing RESEND_API_KEY, CONTACT_TO or CONTACT_FROM.');
+  const RESEND_API_KEY = process.env.RESEND_API_KEY;
+  const CONTACT_TO = process.env.CONTACT_TO || DEFAULT_TO;
+  const CONTACT_FROM = process.env.CONTACT_FROM || DEFAULT_FROM;
+  if (!RESEND_API_KEY) {
+    console.error('[contact] RESEND_API_KEY is not set; enquiry not sent.');
     return res.status(503).json({ error: 'not_configured' });
   }
 

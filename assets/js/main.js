@@ -182,8 +182,6 @@
   /* ---------- Stats: count up once real figures are set ---------- */
   const stats = $$('.stat dd');
   const hasFigures = stats.some((el) => el.dataset.value);
-  const note = $('[data-stats-note]');
-  if (note && stats.length && stats.every((el) => el.dataset.value)) note.hidden = true;
 
   if (hasFigures) {
     const format = (n) => n.toLocaleString('en-CA');
@@ -286,7 +284,7 @@
         form.reset();
         say("Thanks, that's with us now. We'll be in touch shortly.");
       } catch (err) {
-        say("We couldn't send that just now. Please try again in a moment.", true);
+        say(`We couldn't send that just now. Please email us at ${form.dataset.fallbackEmail} instead.`, true);
       } finally {
         submit.disabled = false;
         label.textContent = idleLabel;

@@ -502,29 +502,25 @@
           <h2 class="h2" id="impact-title" data-reveal>The numbers<br>speak volumes.</h2>
         </header>
 
-        <!--
-          Replace each data-value with the verified figure, e.g. data-value="120" data-suffix="+"
-          or data-value="250" data-suffix="K+". Leave data-value empty to show the XX+ placeholder.
-        -->
+        <!-- To change a figure, edit data-value / data-suffix and the fallback text together. -->
         <dl class="stats">
           <div class="stat" data-reveal>
             <dt>Events produced</dt>
-            <dd data-value="" data-suffix="+">XX+</dd>
+            <dd data-value="100" data-suffix="+">100+</dd>
           </div>
           <div class="stat" data-reveal>
             <dt>Attendees reached</dt>
-            <dd data-value="" data-suffix="+">XX+</dd>
+            <dd data-value="500" data-suffix="K+">500K+</dd>
           </div>
           <div class="stat" data-reveal>
             <dt>Brands supported</dt>
-            <dd data-value="" data-suffix="+">XX+</dd>
+            <dd data-value="100" data-suffix="+">100+</dd>
           </div>
           <div class="stat" data-reveal>
             <dt>Talent collaborations</dt>
-            <dd data-value="" data-suffix="+">XX+</dd>
+            <dd data-value="50" data-suffix="+">50+</dd>
           </div>
         </dl>
-        <p class="fineprint fineprint--dark" data-stats-note>Verified figures to be added.</p>
       </div>
     </section>
 
@@ -568,7 +564,7 @@
           </ol>
         </div>
 
-        <form class="form" id="contact-form" action="/api/contact" method="post" novalidate data-reveal>
+        <form class="form" id="contact-form" action="/api/contact" method="post" novalidate data-reveal data-fallback-email="info@fullvolumelive.com">
           <div class="field">
             <label for="f-name">Your name</label>
             <input id="f-name" name="name" type="text" placeholder="Full name" autocomplete="name" required>

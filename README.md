@@ -31,27 +31,28 @@ Then open http://localhost:3000. Needs Node 20 or newer; there is nothing to ins
 
 ### Connect the enquiry form
 
-The form posts to `/api/contact`, which emails each enquiry through [Resend](https://resend.com). Add these under **Project → Settings → Environment Variables**, then redeploy:
+The form posts to `/api/contact`, which emails each enquiry to **info@fullvolumelive.com** through [Resend](https://resend.com). One setting is needed under **Project → Settings → Environment Variables**, followed by a redeploy:
 
-| Variable | Value |
-| --- | --- |
-| `RESEND_API_KEY` | API key from Resend |
-| `CONTACT_TO` | Inbox that should receive enquiries (comma-separate several) |
-| `CONTACT_FROM` | A sender on a domain verified in Resend, e.g. `Full Volume <hello@yourdomain.com>` |
+| Variable | Needed | Value |
+| --- | --- | --- |
+| `RESEND_API_KEY` | Yes | API key from Resend |
+| `CONTACT_TO` | No | Overrides the inbox (comma-separate several). Defaults to `info@fullvolumelive.com` |
+| `CONTACT_FROM` | No | Sender address. Defaults to Resend's shared test sender |
 
-Until all three are set, the endpoint returns 503 and the form tells the visitor it could not send. Nothing is dropped silently.
+The default test sender only delivers to the address the Resend account was created with, so create the Resend account as `info@fullvolumelive.com`. For a proper sender, verify `fullvolumelive.com` in Resend and set `CONTACT_FROM` to something like `Full Volume <website@fullvolumelive.com>`.
+
+Until `RESEND_API_KEY` is set, the endpoint returns 503 and the form asks the visitor to email info@fullvolumelive.com directly. Nothing is dropped silently.
 
 ## Content still to supply
 
-These are marked on the page exactly as they were in the approved concept.
+The impact figures live in the `stats` block of `index.html`; edit `data-value`, `data-suffix` and the fallback text together.
 
-- **Impact figures.** In `index.html`, find the `stats` block and set `data-value` (and `data-suffix`) on each figure, for example `data-value="120" data-suffix="+"`. The numbers count up on scroll and the "Verified figures to be added" line hides itself once all four are set.
 - **Talent photos.** Each card shows initials until a photo is added. Put an image in `assets/img/talent/` and add it as the first child of that card's `.face__art`:
   `<img src="/assets/img/talent/khabib-nurmagomedov.webp" alt="Khabib Nurmagomedov" loading="lazy">`
   Use photos Full Volume owns or has licensed.
 - **Project photography.** The six work cards use stock photos as stand-ins. Replace the files in `assets/img/` (`work-*.webp`, 1000×640) with real project images, then remove the "Representative imagery" line under the grid.
 - **Partner logos.** Partners are set as type. Swap in official monochrome logos inside `.logos` when the files and permissions are in hand.
-- **Social links and contact details.** None are on the page yet. Add them to the footer once the accounts exist.
+- **Social links.** None are on the page yet. Add them to the footer once the accounts exist.
 
 ## Photo credits
 

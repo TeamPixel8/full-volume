@@ -929,7 +929,27 @@ button { cursor: pointer; }
 }
 .face--b .face__art { --tone: #bfad9e; --deep: #8f7d70; }
 .face--c .face__art { --tone: #cdb09b; --deep: #9a7c68; }
-.face__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.face__art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 0.9s var(--ease);
+}
+.face:hover .face__art img { transform: scale(1.04); }
+/* Cards with a photo: hide the initials and keep the labels readable. */
+.face__art:has(img) .face__mono { display: none; }
+.face__art:has(img)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(33, 31, 29, 0.55), transparent 26%, transparent 78%, rgba(33, 31, 29, 0.45));
+  pointer-events: none;
+}
+.face__art:has(img) .face__tag,
+.face__art:has(img) .face__idx { z-index: 1; color: var(--on-ink); }
 .face__mono {
   font-family: var(--display);
   font-weight: 800;
@@ -1003,7 +1023,7 @@ button { cursor: pointer; }
   .impact__bg { background-image: url("/assets/img/stats-1800.webp"); }
 }
 
-.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; margin-bottom: 2rem; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; margin-bottom: -1rem; }
 .stat {
   display: flex;
   flex-direction: column-reverse;
