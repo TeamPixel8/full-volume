@@ -47,8 +47,8 @@ Until `RESEND_API_KEY` is set, the endpoint returns 503 and the form asks the vi
 
 The impact figures live in the `stats` block of `index.html`; edit `data-value`, `data-suffix` and the fallback text together.
 
-- **Talent photos.** Each card shows initials until a photo is added. Put an image in `assets/img/talent/` and add it as the first child of that card's `.face__art`:
-  `<img src="/assets/img/talent/khabib-nurmagomedov.webp" alt="Khabib Nurmagomedov" loading="lazy">`
+- **Talent photos.** Photos live in `assets/img/talent/` (640×800 WebP). A card without an `<img>` shows initials instead; Pascal Siakam is still on initials because the supplied file was a watermarked preview. To add or swap a photo, put the file in that folder and make it the first child of the card's `.face__art`:
+  `<img src="/assets/img/talent/pascal-siakam.webp" alt="Pascal Siakam" loading="lazy">`
   Use photos Full Volume owns or has licensed.
 - **Project photography.** The six work cards use stock photos as stand-ins. Replace the files in `assets/img/` (`work-*.webp`, 1000×640) with real project images, then remove the "Representative imagery" line under the grid.
 - **Partner logos.** Partners are set as type. Swap in official monochrome logos inside `.logos` when the files and permissions are in hand.
