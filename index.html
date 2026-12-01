@@ -574,7 +574,11 @@
           </ol>
         </div>
 
-        <form class="form" id="contact-form" action="/api/contact" method="post" novalidate data-reveal data-fallback-email="info@fullvolumelive.com">
+        <form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="post" novalidate data-reveal data-fallback-email="info@fullvolumelive.com">
+          <!-- Web3Forms access key: public by design, it only identifies which inbox receives the form. -->
+          <input type="hidden" name="access_key" value="ceda5191-7426-4e77-84bf-3ce47eda93f3">
+          <input type="hidden" name="subject" value="New enquiry from fullvolumelive.com">
+          <input type="hidden" name="from_name" value="Full Volume website">
           <div class="field">
             <label for="f-name">Your name</label>
             <input id="f-name" name="name" type="text" placeholder="Full name" autocomplete="name" required>
@@ -606,10 +610,10 @@
             <textarea id="f-message" name="message" rows="5" placeholder="Your ideas, goals and timeline" required></textarea>
             <p class="field__error" id="e-message" hidden>Tell us a little about the project.</p>
           </div>
-          <!-- Honeypot: hidden from people, tempting for bots -->
+          <!-- Honeypot: hidden from people, ticked by bots. Web3Forms drops any submission that has it set. -->
           <div class="hp" aria-hidden="true">
-            <label for="f-website">Website</label>
-            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            <label for="f-botcheck">Leave this unticked</label>
+            <input id="f-botcheck" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off">
           </div>
           <button class="btn btn--ink btn--lg field--full" type="submit">
             <span data-submit-label>Let's make some noise</span> <svg aria-hidden="true"><use href="#i-up"/></svg>
@@ -645,6 +649,6 @@
     </div>
   </footer>
 
-  <script src="/assets/js/main.js?v=3" defer></script>
+  <script src="/assets/js/main.js?v=4" defer></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// Tiny local preview server: serves the static site and runs api/contact.js.
+// Tiny local preview server for the static site.
 // Usage: npm run dev  (then open http://localhost:3000)
 const http = require('http');
 const fs = require('fs');
@@ -15,21 +15,6 @@ const types = {
 
 http.createServer((req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
-
-  if (url.pathname === '/api/contact') {
-    let raw = '';
-    req.on('data', (chunk) => { raw += chunk; });
-    req.on('end', () => {
-      req.body = raw;
-      res.status = (code) => { res.statusCode = code; return res; };
-      res.json = (obj) => {
-        res.setHeader('Content-Type', 'application/json');
-        res.end(JSON.stringify(obj));
-      };
-      require('../api/contact.js')(req, res);
-    });
-    return;
-  }
 
   const rel = url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname.slice(1));
   const file = path.join(root, rel);

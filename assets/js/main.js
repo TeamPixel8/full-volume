@@ -271,6 +271,8 @@
       }
 
       const data = Object.fromEntries(new FormData(form).entries());
+      if (data.botcheck) return; // honeypot ticked: not a person
+      Object.keys(data).forEach((key) => { if (data[key] === '') delete data[key]; });
       submit.disabled = true;
       label.textContent = 'Sending…';
 
@@ -280,7 +282,8 @@
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify(data),
         });
-        if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok || result.success !== true) throw new Error(`Request failed: ${res.status}`);
         form.reset();
         say("Thanks, that's with us now. We'll be in touch shortly.");
       } catch (err) {

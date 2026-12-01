@@ -2,7 +2,7 @@
   "name": "full-volume",
   "version": "1.0.0",
   "private": true,
-  "description": "Full Volume one-page site. Static HTML/CSS/JS with one Vercel function for the enquiry form.",
+  "description": "Full Volume one-page site. Static HTML/CSS/JS; the enquiry form is handled by Web3Forms.",
   "scripts": {
     "dev": "node scripts/dev-server.js"
   },

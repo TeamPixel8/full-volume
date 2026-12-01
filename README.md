@@ -2,7 +2,7 @@
 
 One-page site for Full Volume, an independent creative agency (brand marketing, events and experiences, talent management).
 
-Plain HTML, CSS and JavaScript with no build step, plus one small Vercel function for the enquiry form.
+Plain HTML, CSS and JavaScript with no build step. The enquiry form is handled by Web3Forms.
 
 ```
 index.html              The page (all copy lives here)
@@ -10,7 +10,6 @@ assets/css/styles.css   Styles
 assets/js/main.js       Menu, work filter, talent carousel, stats, form
 assets/img/             Photography (WebP) and the social share image
 assets/fonts/           Inter and Inter Tight, self-hosted (SIL Open Font License)
-api/contact.js          Enquiry form endpoint (sends email through Resend)
 vercel.json             Caching and security headers
 scripts/dev-server.js   Local preview server
 ```
@@ -29,19 +28,13 @@ Then open http://localhost:3000. Needs Node 20 or newer; there is nothing to ins
 2. Leave the framework preset on **Other** and the build settings empty. There is no build.
 3. Deploy. Every push to the production branch redeploys.
 
-### Connect the enquiry form
+### Enquiry form
 
-The form posts to `/api/contact`, which emails each enquiry to **info@fullvolumelive.com** through [Resend](https://resend.com). One setting is needed under **Project → Settings → Environment Variables**, followed by a redeploy:
+The form posts straight from the browser to [Web3Forms](https://web3forms.com), which emails each enquiry to the inbox registered for the access key. There is no server code and nothing to configure in Vercel.
 
-| Variable | Needed | Value |
-| --- | --- | --- |
-| `RESEND_API_KEY` | Yes | API key from Resend |
-| `CONTACT_TO` | No | Overrides the inbox (comma-separate several). Defaults to `info@fullvolumelive.com` |
-| `CONTACT_FROM` | No | Sender address. Defaults to Resend's shared test sender |
-
-The default test sender only delivers to the address the Resend account was created with, so create the Resend account as `info@fullvolumelive.com`. For a proper sender, verify `fullvolumelive.com` in Resend and set `CONTACT_FROM` to something like `Full Volume <website@fullvolumelive.com>`.
-
-Until `RESEND_API_KEY` is set, the endpoint returns 503 and the form asks the visitor to email info@fullvolumelive.com directly. Nothing is dropped silently.
+- The access key is the hidden `access_key` field in the form in `index.html`. It is a public key by design.
+- To change the receiving inbox, create a new key at web3forms.com for that address and replace the value.
+- If a submission fails, the form asks the visitor to email info@fullvolumelive.com instead.
 
 ## Content still to supply
 
