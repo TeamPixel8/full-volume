@@ -219,20 +219,27 @@
     });
   });
 
-  /* ---------- City links preselect the alerts form ---------- */
-  const citySelect = $('#a-city');
-  $$('[data-city]').forEach((link) => {
-    link.addEventListener('click', () => {
-      if (citySelect) citySelect.value = link.dataset.city;
+  /* ---------- Links that preselect a form option ---------- */
+  const preselect = (attr, selectId) => {
+    const select = $(selectId);
+    $$(`[data-${attr}]`).forEach((link) => {
+      link.addEventListener('click', () => {
+        if (select) select.value = link.dataset[attr];
+      });
     });
-  });
+  };
+  preselect('city', '#t-city');
+  preselect('enquiry', '#p-type');
 
-  /* ---------- Forms (enquiries and ticket alerts) ---------- */
+  /* ---------- Forms (enquiries, ticket signup, sponsors and media) ---------- */
   const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  const allRules = {
-    name: (v) => v.trim().length > 1,
-    email: (v) => emailRe.test(v.trim()),
-    message: (v) => v.trim().length > 9,
+  const isValid = (input) => {
+    const value = input.value.trim();
+    if (input.type === 'email') return emailRe.test(value);
+    if (input.type === 'tel') return value.replace(/\D/g, '').length >= 7;
+    if (input.tagName === 'TEXTAREA') return value.length > 9;
+    if (input.tagName === 'SELECT') return value !== '';
+    return value.length > 1;
   };
 
   $$('form[data-form]').forEach((form) => {
@@ -242,13 +249,13 @@
     const idleLabel = label.textContent;
     const successText = form.dataset.success || "Thanks, that's with us now. We'll be in touch shortly.";
 
-    // Only validate the fields this form actually has.
-    const fields = Object.keys(allRules).filter((name) => form.elements[name] && $(`#e-${name}`, form));
+    // Every required field that has an error message beside it gets validated.
+    const errorFor = (input) => $('.field__error', input.closest('.field'));
+    const fields = $$('[required]', form).filter((input) => errorFor(input));
 
-    const check = (name) => {
-      const input = form.elements[name];
-      const error = $(`#e-${name}`, form);
-      const ok = allRules[name](input.value);
+    const check = (input) => {
+      const error = errorFor(input);
+      const ok = isValid(input);
       input.setAttribute('aria-invalid', String(!ok));
       if (ok) input.removeAttribute('aria-describedby');
       else input.setAttribute('aria-describedby', error.id);
@@ -256,11 +263,10 @@
       return ok;
     };
 
-    fields.forEach((name) => {
-      const input = form.elements[name];
-      input.addEventListener('blur', () => { if (input.value) check(name); });
-      input.addEventListener('input', () => {
-        if (input.getAttribute('aria-invalid') === 'true') check(name);
+    fields.forEach((input) => {
+      input.addEventListener('blur', () => { if (input.value) check(input); });
+      input.addEventListener(input.tagName === 'SELECT' ? 'change' : 'input', () => {
+        if (input.getAttribute('aria-invalid') === 'true') check(input);
       });
     });
 

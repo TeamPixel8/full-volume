@@ -40,9 +40,13 @@ The form posts straight from the browser to [Web3Forms](https://web3forms.com), 
 
 ## Events page
 
-`events.html` is served at `/events`. Each tour stop is one `<li class="stop">` in the tour dates list; set the date, city and venue there, and swap the "Get ticket alerts" link for the ticket URL once a city is on sale. The poster's seven bars are the `poster__bars` list just above it.
+`events.html` is served at `/events` and is currently the landing page for *Kahani Ke Peechay with Sheheryar Munawar* (North America tour, 22 to 31 January 2027).
 
-The page is currently a draft: it carries a `noindex` tag and is not linked from the home page. To publish it, remove the `robots` meta tag in `events.html`, add an Events link to the menus in `index.html`, and add the URL to `sitemap.xml`.
+- **Tour dates:** each stop is one `<li class="stop">`. When a city goes on sale, change that row's `Buy tickets` link from `#tickets` to the Eventbrite URL. Once every city is on sale, point the header and hero `Buy tickets` buttons at Eventbrite too and remove the signup section.
+- **Ticket signup, sponsor and media forms:** both post to Web3Forms with the same access key as the home page enquiry form, with different subject lines so they can be told apart in the inbox.
+- **Poster:** the panel in the hero is type only. To use an approved photo or poster, replace the `.poster` block with an `<img>`.
+
+The page is a draft: it carries a `noindex` tag and is not linked from the home page. To publish it, remove the `robots` meta tag in `events.html`, add an Events link to the menus in `index.html`, and add the URL to `sitemap.xml`.
 
 ## Content still to supply
 
