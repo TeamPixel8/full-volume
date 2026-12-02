@@ -219,25 +219,36 @@
     });
   });
 
-  /* ---------- Contact form ---------- */
-  const form = $('#contact-form');
-  if (form) {
+  /* ---------- City links preselect the alerts form ---------- */
+  const citySelect = $('#a-city');
+  $$('[data-city]').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (citySelect) citySelect.value = link.dataset.city;
+    });
+  });
+
+  /* ---------- Forms (enquiries and ticket alerts) ---------- */
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const allRules = {
+    name: (v) => v.trim().length > 1,
+    email: (v) => emailRe.test(v.trim()),
+    message: (v) => v.trim().length > 9,
+  };
+
+  $$('form[data-form]').forEach((form) => {
     const status = $('.form__status', form);
     const submit = $('button[type="submit"]', form);
     const label = $('[data-submit-label]', form);
     const idleLabel = label.textContent;
-    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const successText = form.dataset.success || "Thanks, that's with us now. We'll be in touch shortly.";
 
-    const rules = {
-      name: (v) => v.trim().length > 1,
-      email: (v) => emailRe.test(v.trim()),
-      message: (v) => v.trim().length > 9,
-    };
+    // Only validate the fields this form actually has.
+    const fields = Object.keys(allRules).filter((name) => form.elements[name] && $(`#e-${name}`, form));
 
     const check = (name) => {
       const input = form.elements[name];
-      const error = $(`#e-${name}`);
-      const ok = rules[name](input.value);
+      const error = $(`#e-${name}`, form);
+      const ok = allRules[name](input.value);
       input.setAttribute('aria-invalid', String(!ok));
       if (ok) input.removeAttribute('aria-describedby');
       else input.setAttribute('aria-describedby', error.id);
@@ -245,7 +256,7 @@
       return ok;
     };
 
-    Object.keys(rules).forEach((name) => {
+    fields.forEach((name) => {
       const input = form.elements[name];
       input.addEventListener('blur', () => { if (input.value) check(name); });
       input.addEventListener('input', () => {
@@ -263,7 +274,7 @@
       e.preventDefault();
       status.hidden = true;
 
-      const results = Object.keys(rules).map(check);
+      const results = fields.map(check);
       if (results.includes(false)) {
         const firstBad = $('[aria-invalid="true"]', form);
         if (firstBad) firstBad.focus();
@@ -286,7 +297,7 @@
         const result = await res.json().catch(() => ({}));
         if (!res.ok || result.success !== true) throw new Error(`Request failed: ${res.status}`);
         form.reset();
-        say("Thanks, that's with us now. We'll be in touch shortly.");
+        say(successText);
       } catch (err) {
         say(`We couldn't send that just now. Please email us at ${form.dataset.fallbackEmail} instead.`, true);
       } finally {
@@ -294,7 +305,7 @@
         label.textContent = idleLabel;
       }
     });
-  }
+  });
 
   /* ---------- Footer year ---------- */
   $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });

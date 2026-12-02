@@ -6,6 +6,7 @@ Plain HTML, CSS and JavaScript with no build step. The enquiry form is handled b
 
 ```
 index.html              The page (all copy lives here)
+events.html             Events page, served at /events (tour dates and ticket-alert signup)
 assets/css/styles.css   Styles
 assets/js/main.js       Menu, work filter, talent carousel, stats, form
 assets/img/             Photography (WebP) and the social share image
@@ -36,6 +37,12 @@ The form posts straight from the browser to [Web3Forms](https://web3forms.com), 
 - The access key is the hidden `access_key` field in the form in `index.html`. It is a public key by design.
 - To change the receiving inbox, create a new key at web3forms.com for that address and replace the value.
 - If a submission fails, the form asks the visitor to email info@fullvolumelive.com instead.
+
+## Events page
+
+`events.html` is served at `/events`. Each tour stop is one `<li class="stop">` in the tour dates list; set the date, city and venue there, and swap the "Get ticket alerts" link for the ticket URL once a city is on sale. The poster's seven bars are the `poster__bars` list just above it.
+
+The page is currently a draft: it carries a `noindex` tag and is not linked from the home page. To publish it, remove the `robots` meta tag in `events.html`, add an Events link to the menus in `index.html`, and add the URL to `sitemap.xml`.
 
 ## Content still to supply
 

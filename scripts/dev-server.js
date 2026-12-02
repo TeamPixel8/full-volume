@@ -17,7 +17,9 @@ http.createServer((req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
 
   const rel = url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname.slice(1));
-  const file = path.join(root, rel);
+  let file = path.join(root, rel);
+  // Mirror Vercel's clean URLs: /events serves events.html
+  if (!path.extname(file) && fs.existsSync(`${file}.html`)) file = `${file}.html`;
   if (!file.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
   fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found'); return; }
