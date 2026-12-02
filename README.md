@@ -6,7 +6,9 @@ Plain HTML, CSS and JavaScript with no build step. The enquiry form is handled b
 
 ```
 index.html              The page (all copy lives here)
-events.html             Events page, served at /events (tour dates and ticket-alert signup)
+content/events/         One JSON file per event
+events/                 Generated events pages (do not edit by hand)
+scripts/build-events.js Builds events/ from content/events/
 assets/css/styles.css   Styles
 assets/js/main.js       Menu, work filter, talent carousel, stats, form
 assets/img/             Photography (WebP) and the social share image
@@ -38,15 +40,34 @@ The form posts straight from the browser to [Web3Forms](https://web3forms.com), 
 - To change the receiving inbox, create a new key at web3forms.com for that address and replace the value.
 - If a submission fails, the form asks the visitor to email info@fullvolumelive.com instead.
 
-## Events page
+## Events
 
-`events.html` is served at `/events` and is currently the landing page for *Kahani Ke Peechay with Sheheryar Munawar* (North America tour, 22 to 31 January 2027).
+Every event uses the same template. An event is one JSON file in `content/events/`; the pages are generated from those files:
 
-- **Tour dates:** each stop is one `<li class="stop">`. When a city goes on sale, change that row's `Buy tickets` link from `#tickets` to the Eventbrite URL. Once every city is on sale, point the header and hero `Buy tickets` buttons at Eventbrite too and remove the signup section.
-- **Ticket signup, sponsor and media forms:** both post to Web3Forms with the same access key as the home page enquiry form, with different subject lines so they can be told apart in the inbox.
-- **Poster:** the panel in the hero is type only. To use an approved photo or poster, replace the `.poster` block with an `<img>`.
+```bash
+npm run build:events
+```
 
-The page is a draft: it carries a `noindex` tag and is not linked from the home page. To publish it, remove the `robots` meta tag in `events.html`, add an Events link to the menus in `index.html`, and add the URL to `sitemap.xml`.
+That writes `events/index.html` (the listing at `/events`) and `events/<slug>.html` (each event at `/events/<slug>`). The generated files are committed, so Vercel still deploys with no build step.
+
+**Add an event:** copy `content/events/sheheryar-munawar.json`, give it a new `slug` and content, run the command, commit.
+
+**Fields worth knowing:**
+
+| Field | What it does |
+| --- | --- |
+| `image` | Path to the hero photo, e.g. `/assets/img/events/sheheryar-munawar.webp`. While `null`, a type panel stands in |
+| `imagePosition` | Which part of the photo stays in frame, e.g. `center 20%` |
+| `tickets.url` | Set to the ticket page to make every main Buy tickets button go there. While `null`, they scroll to the signup form |
+| `stops[].ticketUrl` | Per-city ticket link. While `null`, that city's button scrolls to the form with the city filled in |
+| `stops[].venue` | Shown beside the date once set |
+| `draft` | `true` keeps the page out of search engines |
+
+One stop makes a single-date event (no city dropdown); several make a tour.
+
+Each event page has one form. It is a ticket signup by default, and choosing Sponsorship or Media pass turns it into an enquiry with a message box. It posts to Web3Forms with the same access key as the home page form.
+
+The events pages are not linked from the home page yet. To publish: set `draft` to `false`, rebuild, add an Events link to the menus in `index.html`, and add the URLs to `sitemap.xml`.
 
 ## Content still to supply
 

@@ -18,8 +18,11 @@ http.createServer((req, res) => {
 
   const rel = url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname.slice(1));
   let file = path.join(root, rel);
-  // Mirror Vercel's clean URLs: /events serves events.html
-  if (!path.extname(file) && fs.existsSync(`${file}.html`)) file = `${file}.html`;
+  // Mirror Vercel's clean URLs: /events serves events/index.html, /events/x serves events/x.html
+  if (!path.extname(file)) {
+    if (fs.existsSync(`${file}.html`)) file = `${file}.html`;
+    else if (fs.existsSync(path.join(file, 'index.html'))) file = path.join(file, 'index.html');
+  }
   if (!file.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
   fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found'); return; }

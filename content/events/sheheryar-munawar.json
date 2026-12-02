@@ -1,0 +1,52 @@
+{
+  "slug": "sheheryar-munawar",
+  "draft": true,
+
+  "name": "Kahani Ke Peechay with Sheheryar Munawar",
+  "kicker": "Kahani Ke Peechay with",
+  "headline": "Sheheryar Munawar",
+  "tagline": "Beyond the screen. A live conversation with Sheheryar Munawar.",
+  "eyebrow": "North America Tour · January 2027",
+
+  "dateLabel": "22 to 31 January 2027",
+  "locationLabel": "7 cities across the USA and Canada",
+
+  "image": null,
+  "imageAlt": "Sheheryar Munawar",
+  "imagePosition": "center 20%",
+
+  "tickets": {
+    "label": "Buy tickets",
+    "url": null,
+    "status": "On sale soon"
+  },
+
+  "about": {
+    "heading": "Beyond the screen.",
+    "paragraphs": [
+      "Sheheryar Munawar is a Pakistani actor, producer and director known for his compelling performances across television and cinema. His portrayal of Abu Bakar in ARY Digital’s Dar-e-Nijaat has captured the attention of fans across borders. Written by Umera Ahmed, the drama explores love, sacrifice and forgiveness, with Sheheryar starring alongside Dur-e-Fishan Saleem.",
+      "With acclaimed projects including Zindagi Gulzar Hai, Radd, Aye Ishq e Junoon, Pehli Si Mohabbat and Parey Hut Love, Sheheryar has built a devoted following. Now, fans across the United States and Canada have the opportunity to see him in person."
+    ]
+  },
+
+  "datesHeading": "Tour dates",
+  "stops": [
+    { "date": "2027-01-22", "city": "Houston, TX", "venue": null, "ticketUrl": null },
+    { "date": "2027-01-23", "city": "Columbus, OH", "venue": null, "ticketUrl": null },
+    { "date": "2027-01-24", "city": "Chicago, IL", "venue": null, "ticketUrl": null },
+    { "date": "2027-01-27", "city": "Dallas, TX", "venue": null, "ticketUrl": null },
+    { "date": "2027-01-29", "city": "New York, NY", "venue": null, "ticketUrl": null },
+    { "date": "2027-01-30", "city": "New Jersey", "venue": null, "ticketUrl": null },
+    { "date": "2027-01-31", "city": "Toronto, ON", "venue": null, "ticketUrl": null }
+  ],
+
+  "form": {
+    "eyebrow": "Tickets",
+    "heading": "Tickets go live soon.",
+    "text": "Leave your details and we’ll email you as soon as tickets for your city are live.",
+    "submitLabel": "Tell me when tickets are live",
+    "success": "You’re on the list. We’ll email you as soon as tickets for your city are live."
+  },
+
+  "description": "Kahani Ke Peechay with Sheheryar Munawar: a live conversation in seven cities across the United States and Canada, 22 to 31 January 2027."
+}

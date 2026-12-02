@@ -4,7 +4,8 @@
   "private": true,
   "description": "Full Volume one-page site. Static HTML/CSS/JS; the enquiry form is handled by Web3Forms.",
   "scripts": {
-    "dev": "node scripts/dev-server.js"
+    "dev": "node scripts/dev-server.js",
+    "build:events": "node scripts/build-events.js"
   },
   "engines": {
     "node": ">=20"
