@@ -18,12 +18,12 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="/assets/img/hero-900.webp" media="(max-width: 899px)">
   <link rel="preload" as="image" href="/assets/img/hero-1600.webp" media="(min-width: 900px)">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=3">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=4">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -32,10 +32,23 @@
   <!-- Icon sprite -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
-      <symbol id="i-bars" viewBox="0 0 40 36">
-        <rect x="0" y="24" width="11" height="12" rx="3.5"/>
-        <rect x="14.5" y="12" width="11" height="24" rx="3.5"/>
-        <rect x="29" y="0" width="11" height="36" rx="3.5"/>
+      <symbol id="i-logo" viewBox="0 0 582 300">
+        <path class="logo-a" d="M217.282 183H185.309V39H217.282V183Z"/>
+        <path class="logo-a" d="M260.244 183H228.272V0H260.244V183Z"/>
+        <path class="logo-a" d="M176.448 144.784C176.448 172.578 161.597 185.101 132.199 185.101C102.802 185.101 87.9509 172.578 87.9509 144.987V96.7295H116.331V144.275C116.332 154.863 121.01 161.48 132.199 161.48C143.389 161.48 148.271 154.863 148.271 144.275V68.2295H176.448V144.784Z"/>
+        <path class="logo-a" d="M79.831 120.248H31.2084V131.854H77.6952V152.216H31.2084V182.25H3.03174V96.7295H79.831V120.248Z"/>
+        <path class="logo-b" d="M501.917 295V206.059H582V229.565H531.221V240.894H580.096V260.165H531.221V271.494H582V295H501.917Z"/>
+        <path class="logo-b" d="M389.597 295V206.059H426.518L441.011 256.777H443.127L457.62 206.059H494.541V295H466.612V255.612H464.285L452.966 295H431.173L419.853 255.612H417.526V295H389.597Z"/>
+        <path class="logo-b" d="M336.19 297.965C305.616 297.965 290.171 284.941 290.171 256.247V206.059H319.687V255.506C319.687 266.518 324.553 273.4 336.19 273.4C347.827 273.4 352.905 266.518 352.905 255.506V206.059H382.209V256.035C382.209 284.941 366.763 297.965 336.19 297.965Z"/>
+        <path class="logo-b" d="M207.233 295V206.059H236.537V270.541H283.931V295H207.233Z"/>
+        <path class="logo-b" d="M32.6892 295L0 206.059H30.256L51.6256 267.471H54.7993L76.169 206.059H106.425L73.7358 295H32.6892Z"/>
+        <path class="logo-b" fill-rule="evenodd" clip-rule="evenodd" d="M117.72 216.352C136.839 197.216 167.836 197.216 186.955 216.352C206.074 235.487 206.074 266.513 186.955 285.648C167.836 304.784 136.839 304.784 117.72 285.648C98.6006 266.513 98.6006 235.487 117.72 216.352ZM179.89 223.423C177.159 220.689 172.731 220.689 169.999 223.423L156.568 236.867C153.836 239.601 153.836 244.033 156.568 246.767C159.299 249.5 163.727 249.5 166.458 246.767L179.89 233.322C182.621 230.589 182.621 226.156 179.89 223.423Z"/>
+      </symbol>
+      <symbol id="i-logo-mark" viewBox="0 0 264 186">
+        <path class="logo-a" d="M217.282 183H185.309V39H217.282V183Z"/>
+        <path class="logo-a" d="M260.244 183H228.272V0H260.244V183Z"/>
+        <path class="logo-a" d="M176.448 144.784C176.448 172.578 161.597 185.101 132.199 185.101C102.802 185.101 87.9509 172.578 87.9509 144.987V96.7295H116.331V144.275C116.332 154.863 121.01 161.48 132.199 161.48C143.389 161.48 148.271 154.863 148.271 144.275V68.2295H176.448V144.784Z"/>
+        <path class="logo-a" d="M79.831 120.248H31.2084V131.854H77.6952V152.216H31.2084V182.25H3.03174V96.7295H79.831V120.248Z"/>
       </symbol>
       <symbol id="i-asterisk" viewBox="0 0 48 48">
         <g stroke="currentColor" stroke-width="7" stroke-linecap="round">
@@ -70,8 +83,7 @@
   <header class="site-header" id="top">
     <div class="wrap site-header__inner">
       <a class="logo" href="#top" aria-label="Full Volume, back to top">
-        <svg class="logo__mark" aria-hidden="true"><use href="#i-bars"/></svg>
-        <span class="logo__type">Full<br>Volume</span>
+        <svg class="logo__img" viewBox="0 0 582 300" aria-hidden="true"><use href="#i-logo"/></svg>
       </a>
 
       <nav class="nav" aria-label="Primary">
@@ -175,7 +187,7 @@
                width="1200" height="1400" loading="lazy" decoding="async"
                alt="A crowd with hands raised under warm stage lights at a live show.">
           <figcaption>
-            <svg aria-hidden="true"><use href="#i-bars"/></svg>
+            <svg viewBox="0 0 264 186" aria-hidden="true"><use href="#i-logo-mark"/></svg>
             From the first conversation to the final curtain.
           </figcaption>
         </figure>
@@ -629,8 +641,7 @@
     <div class="wrap site-footer__grid">
       <div>
         <a class="logo logo--lg" href="#top" aria-label="Full Volume, back to top">
-          <svg class="logo__mark" aria-hidden="true"><use href="#i-bars"/></svg>
-          <span class="logo__type">Full<br>Volume</span>
+          <svg class="logo__img" viewBox="0 0 582 300" aria-hidden="true"><use href="#i-logo"/></svg>
         </a>
         <p class="site-footer__tag">Brands. Experiences. Talent.</p>
       </div>

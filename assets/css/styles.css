@@ -235,36 +235,21 @@ button { cursor: pointer; }
 
 .logo {
   display: inline-flex;
-  align-items: flex-end;
-  gap: 0.6rem;
+  align-items: center;
   margin-right: auto;
-  color: var(--on-ink);
 }
-.logo__mark {
-  width: 2.5rem;
-  height: 2.25rem;
-  fill: var(--tan);
-  flex: none;
+.logo__img {
+  display: block;
+  height: 2.75rem;
+  width: auto;
+  aspect-ratio: 582 / 300;
+  transition: opacity 0.2s var(--ease);
 }
-.logo__mark rect { transform-box: fill-box; transform-origin: bottom; }
-.logo:hover .logo__mark rect { animation: pulse 0.7s var(--ease); }
-.logo:hover .logo__mark rect:nth-child(2) { animation-delay: 0.08s; }
-.logo:hover .logo__mark rect:nth-child(3) { animation-delay: 0.16s; }
-.logo__type {
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 1.1875rem;
-  line-height: 0.92;
-  letter-spacing: -0.035em;
-  text-transform: uppercase;
-}
-.logo--lg .logo__mark { width: 3.25rem; height: 2.9rem; }
-.logo--lg .logo__type { font-size: 1.5rem; }
-
-@keyframes pulse {
-  0%, 100% { transform: scaleY(1); }
-  45% { transform: scaleY(0.55); }
-}
+.logo:hover .logo__img { opacity: 0.85; }
+.logo--lg .logo__img { height: 4.5rem; }
+/* Brand colours from the supplied logo files. */
+.logo-a { fill: #c59a70; }
+.logo-b { fill: #eee9df; }
 
 .nav { display: none; gap: clamp(1.25rem, 2.2vw, 2.25rem); }
 .nav a {
@@ -628,7 +613,7 @@ button { cursor: pointer; }
   letter-spacing: -0.01em;
   line-height: 1.25;
 }
-.about__media figcaption svg { width: 1.5rem; height: 1.35rem; fill: var(--tan); flex: none; }
+.about__media figcaption svg { width: 2rem; height: 1.4rem; flex: none; }
 
 @media (min-width: 900px) {
   .about__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }

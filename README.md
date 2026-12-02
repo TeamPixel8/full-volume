@@ -9,6 +9,7 @@ index.html              The page (all copy lives here)
 assets/css/styles.css   Styles
 assets/js/main.js       Menu, work filter, talent carousel, stats, form
 assets/img/             Photography (WebP) and the social share image
+assets/img/logo/        Logo files: on-dark, on-light, black and white versions
 assets/fonts/           Inter and Inter Tight, self-hosted (SIL Open Font License)
 vercel.json             Caching and security headers
 scripts/dev-server.js   Local preview server
