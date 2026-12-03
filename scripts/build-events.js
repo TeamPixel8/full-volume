@@ -20,7 +20,7 @@ const outDir = path.join(root, 'events');
 const SITE = 'https://www.fullvolumelive.com';
 const FORM_KEY = 'ceda5191-7426-4e77-84bf-3ce47eda93f3'; // Web3Forms, public by design
 const FALLBACK_EMAIL = 'info@fullvolumelive.com';
-const ASSET_V = { css: 10, js: 8 };
+const ASSET_V = { css: 10, js: 9 };
 
 const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -65,14 +65,20 @@ ${draft ? '  <meta name="robots" content="noindex, nofollow">\n' : ''}  <link re
 
 ${sprite}`;
 
-const header = ({ links, cta }) => `  <header class="site-header" id="top">
+// Same menu and footer as the home page, with links pointing back to its sections.
+const NAV = [['/#about', 'Who we are'], ['/#services', 'What we do'], ['/#work', 'Work'], ['/#talent', 'Talent'], ['/#partners', 'Partners'], ['/events', 'Events']];
+const MENU = [['/#about', 'Who we are'], ['/#services', 'What we do'], ['/#work', 'Selected work'], ['/#talent', 'Talent'], ['/#impact', 'Impact'], ['/#partners', 'Partners'], ['/events', 'Events'], ['/#contact', 'Get in touch']];
+const FOOT = [['/#about', 'Who we are'], ['/#services', 'What we do'], ['/#work', 'Selected work'], ['/#talent', 'Talent'], ['/#partners', 'Partners'], ['/events', 'Events'], ['/#contact', 'Get in touch']];
+const current = (href) => (href === '/events' ? ' class="is-current" aria-current="page"' : '');
+
+const header = ({ cta }) => `  <header class="site-header" id="top">
     <div class="wrap site-header__inner">
       <a class="logo" href="/" aria-label="Full Volume, home">
         <svg class="logo__img" viewBox="0 0 582 300" aria-hidden="true"><use href="#i-logo"/></svg>
       </a>
 
       <nav class="nav" aria-label="Primary">
-${links.map(([href, label]) => `        <a href="${href}">${esc(label)}</a>`).join('\n')}
+${NAV.map(([href, label]) => `        <a href="${href}"${current(href)}>${esc(label)}</a>`).join('\n')}
       </nav>
 
       <a class="btn btn--tan btn--sm header-cta" href="${cta.href}"${cta.external ? ' target="_blank" rel="noopener"' : ''}>${esc(cta.label)} <svg aria-hidden="true"><use href="#i-up"/></svg></a>
@@ -86,7 +92,7 @@ ${links.map(([href, label]) => `        <a href="${href}">${esc(label)}</a>`).jo
 
   <div class="menu" id="menu" hidden>
     <nav class="menu__nav wrap" aria-label="Mobile">
-${links.map(([href, label], i) => `      <a href="${href}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(label)}</a>`).join('\n')}
+${MENU.map(([href, label], i) => `      <a href="${href}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(label)}</a>`).join('\n')}
     </nav>
     <div class="wrap menu__foot">
       <a class="btn btn--tan" href="${cta.href}"${cta.external ? ' target="_blank" rel="noopener"' : ''}>${esc(cta.label)} <svg aria-hidden="true"><use href="#i-up"/></svg></a>
@@ -104,12 +110,7 @@ const footer = () => `  <footer class="site-footer">
         <p class="site-footer__tag">Brands. Experiences. Talent.</p>
       </div>
       <nav class="site-footer__nav" aria-label="Footer">
-        <a href="/events">All events</a>
-        <a href="/#about">Who we are</a>
-        <a href="/#services">What we do</a>
-        <a href="/#work">Selected work</a>
-        <a href="/#talent">Talent</a>
-        <a href="/#contact">Get in touch</a>
+${FOOT.map(([href, label]) => `        <a href="${href}">${esc(label)}</a>`).join('\n')}
       </nav>
     </div>
     <div class="wrap site-footer__base">
@@ -152,10 +153,7 @@ const eventPage = (ev) => {
           </li>`;
   }).join('\n');
 
-  return `${head({ title: `${ev.name} | Full Volume Events`, description: ev.description, url: `/events/${ev.slug}`, image: ev.shareImage || ev.image, draft: ev.draft })}${header({
-    links: [['#about', 'About'], ['#dates', many ? 'Tour dates' : 'Date and venue'], ['/events', 'All events']],
-    cta,
-  })}
+  return `${head({ title: `${ev.name} | Full Volume Events`, description: ev.description, url: `/events/${ev.slug}`, image: ev.shareImage || ev.image, draft: ev.draft })}${header({ cta })}
   <main id="main">
 
     <!-- Poster-style hero: face large and centred, poster text, then the buttons -->
@@ -313,10 +311,7 @@ const indexPage = (events) => {
     description: 'Tours, shows and live experiences from Full Volume.',
     url: '/events',
     draft: events.every((ev) => ev.draft),
-  })}${header({
-    links: [['/#about', 'Who we are'], ['/#services', 'What we do'], ['/#work', 'Work'], ['/#talent', 'Talent'], ['/events', 'Events']],
-    cta: { href: '/#contact', label: 'Make some noise' },
-  })}
+  })}${header({ cta: { href: '/#contact', label: 'Make some noise' } })}
   <main id="main">
     <section class="page-hero" aria-labelledby="events-title">
       <div class="wrap">
@@ -347,4 +342,11 @@ fs.mkdirSync(outDir, { recursive: true });
 for (const f of fs.readdirSync(outDir)) if (f.endsWith('.html')) fs.unlinkSync(path.join(outDir, f));
 fs.writeFileSync(path.join(outDir, 'index.html'), indexPage(events));
 for (const ev of events) fs.writeFileSync(path.join(outDir, `${ev.slug}.html`), eventPage(ev));
+const published = events.filter((ev) => !ev.draft);
+const urls = ['/', ...(published.length ? ['/events'] : []), ...published.map((ev) => `/events/${ev.slug}`)];
+fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}
+</urlset>
+`);
 console.log(`Built /events and ${events.length} event page(s): ${events.map((e) => e.slug).join(', ')}`);

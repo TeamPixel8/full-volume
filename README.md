@@ -65,13 +65,13 @@ That writes `events/index.html` (the listing at `/events`) and `events/<slug>.ht
 | `tickets.url` | Set to the ticket page to make every main Buy tickets button go there. While `null`, they scroll to the signup form |
 | `stops[].ticketUrl` | Per-city ticket link. While `null`, that city's button scrolls to the form with the city filled in |
 | `stops[].venue` | Shown beside the date once set |
-| `draft` | `true` keeps the page out of search engines |
+| `draft` | `true` keeps the page out of search engines and the sitemap |
 
 One stop makes a single-date event (no city dropdown); several make a tour.
 
 Each event page has one form. It is a ticket signup by default, and choosing Sponsorship or Media pass turns it into an enquiry with a message box. It posts to Web3Forms with the same access key as the home page form.
 
-The events pages are not linked from the home page yet. To publish: set `draft` to `false`, rebuild, add an Events link to the menus in `index.html`, and add the URLs to `sitemap.xml`.
+Events is in the main menu and footer of every page. The header, mobile menu and footer of the events pages are generated to match the home page; if the home page menu changes, update `NAV`, `MENU` and `FOOT` at the top of `scripts/build-events.js` and rebuild. The build also rewrites `sitemap.xml` with every event that is not a draft.
 
 ## Content still to supply
 

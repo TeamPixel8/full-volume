@@ -44,7 +44,7 @@
   });
 
   /* ---------- Current section in the nav ---------- */
-  const navLinks = $$('.nav a');
+  const navLinks = $$('.nav a[href^="#"]'); // same-page links only
   const linkFor = new Map(navLinks.map((a) => [a.getAttribute('href').slice(1), a]));
   if ('IntersectionObserver' in window && navLinks.length) {
     const spy = new IntersectionObserver(
