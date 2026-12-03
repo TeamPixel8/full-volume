@@ -1,26 +1,36 @@
 {
   "slug": "sheheryar-munawar",
   "draft": true,
-
   "name": "Kahani Ke Peechay with Sheheryar Munawar",
   "kicker": "Kahani Ke Peechay with",
   "headline": "Sheheryar Munawar",
-  "tagline": "Beyond the screen. A live conversation with Sheheryar Munawar.",
+  "tagline": "A live conversation with Sheheryar Munawar.",
   "eyebrow": "North America Tour · January 2027",
-
   "dateLabel": "22 to 31 January 2027",
   "locationLabel": "7 cities across the USA and Canada",
-
-  "image": null,
+  "image": "/assets/img/events/sheheryar-munawar-1440.webp",
   "imageAlt": "Sheheryar Munawar",
-  "imagePosition": "center 20%",
-
+  "imageSmall": "/assets/img/events/sheheryar-munawar-960.webp",
+  "imageFocusX": "52.5%",
+  "imagePosition": "center 30%",
+  "shareImage": "/assets/img/events/sheheryar-munawar-og.jpg",
+  "poster": {
+    "overline": "Sheheryar Munawar",
+    "title": "Abu Bakar",
+    "band": "North America Tour",
+    "strap": "Coming to a city near you"
+  },
+  "partners": [
+    {
+      "name": "Amax Travel",
+      "logo": "/assets/img/events/amax-travel.png"
+    }
+  ],
   "tickets": {
     "label": "Buy tickets",
     "url": null,
     "status": "On sale soon"
   },
-
   "about": {
     "heading": "Beyond the screen.",
     "paragraphs": [
@@ -28,18 +38,51 @@
       "With acclaimed projects including Zindagi Gulzar Hai, Radd, Aye Ishq e Junoon, Pehli Si Mohabbat and Parey Hut Love, Sheheryar has built a devoted following. Now, fans across the United States and Canada have the opportunity to see him in person."
     ]
   },
-
   "datesHeading": "Tour dates",
   "stops": [
-    { "date": "2027-01-22", "city": "Houston, TX", "venue": null, "ticketUrl": null },
-    { "date": "2027-01-23", "city": "Columbus, OH", "venue": null, "ticketUrl": null },
-    { "date": "2027-01-24", "city": "Chicago, IL", "venue": null, "ticketUrl": null },
-    { "date": "2027-01-27", "city": "Dallas, TX", "venue": null, "ticketUrl": null },
-    { "date": "2027-01-29", "city": "New York, NY", "venue": null, "ticketUrl": null },
-    { "date": "2027-01-30", "city": "New Jersey", "venue": null, "ticketUrl": null },
-    { "date": "2027-01-31", "city": "Toronto, ON", "venue": null, "ticketUrl": null }
+    {
+      "date": "2027-01-22",
+      "city": "Houston, TX",
+      "venue": null,
+      "ticketUrl": null
+    },
+    {
+      "date": "2027-01-23",
+      "city": "Columbus, OH",
+      "venue": null,
+      "ticketUrl": null
+    },
+    {
+      "date": "2027-01-24",
+      "city": "Chicago, IL",
+      "venue": null,
+      "ticketUrl": null
+    },
+    {
+      "date": "2027-01-27",
+      "city": "Dallas, TX",
+      "venue": null,
+      "ticketUrl": null
+    },
+    {
+      "date": "2027-01-29",
+      "city": "New York, NY",
+      "venue": null,
+      "ticketUrl": null
+    },
+    {
+      "date": "2027-01-30",
+      "city": "New Jersey",
+      "venue": null,
+      "ticketUrl": null
+    },
+    {
+      "date": "2027-01-31",
+      "city": "Toronto, ON",
+      "venue": null,
+      "ticketUrl": null
+    }
   ],
-
   "form": {
     "eyebrow": "Tickets",
     "heading": "Tickets go live soon.",
@@ -47,6 +90,5 @@
     "submitLabel": "Tell me when tickets are live",
     "success": "You’re on the list. We’ll email you as soon as tickets for your city are live."
   },
-
   "description": "Kahani Ke Peechay with Sheheryar Munawar: a live conversation in seven cities across the United States and Canada, 22 to 31 January 2027."
 }

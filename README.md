@@ -56,8 +56,12 @@ That writes `events/index.html` (the listing at `/events`) and `events/<slug>.ht
 
 | Field | What it does |
 | --- | --- |
-| `image` | Path to the hero photo, e.g. `/assets/img/events/sheheryar-munawar.webp`. While `null`, a type panel stands in |
-| `imagePosition` | Which part of the photo stays in frame, e.g. `center 20%` |
+| `poster` | The hero text, laid out like the event poster: `overline`, `title`, `band` and `strap` |
+| `image`, `imageSmall` | Hero photo (a portrait, about 1440 px wide) and a 960 px copy for phones, in `assets/img/events/`. While `null`, the hero shows the poster text on black |
+| `imageFocusX` | Where the face sits across the photo, as a percentage from the left, so it lands in the centre of the hero |
+| `imagePosition` | Which part of the photo the listing card keeps in frame, e.g. `center 30%` |
+| `shareImage` | 1200×630 image for link previews |
+| `partners` | Co-presenter logos shown beside the Full Volume logo: `name` and `logo` (a white-on-transparent image) |
 | `tickets.url` | Set to the ticket page to make every main Buy tickets button go there. While `null`, they scroll to the signup form |
 | `stops[].ticketUrl` | Per-city ticket link. While `null`, that city's button scrolls to the form with the city filled in |
 | `stops[].venue` | Shown beside the date once set |

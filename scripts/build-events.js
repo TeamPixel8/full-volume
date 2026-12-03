@@ -20,7 +20,7 @@ const outDir = path.join(root, 'events');
 const SITE = 'https://www.fullvolumelive.com';
 const FORM_KEY = 'ceda5191-7426-4e77-84bf-3ce47eda93f3'; // Web3Forms, public by design
 const FALLBACK_EMAIL = 'info@fullvolumelive.com';
-const ASSET_V = { css: 7, js: 8 };
+const ASSET_V = { css: 8, js: 8 };
 
 const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -134,6 +134,8 @@ const eventPage = (ev) => {
     ? { href: ev.tickets.url, label: ev.tickets.label, external: true }
     : { href: '#tickets', label: ev.tickets.label };
   const ctaAttrs = cta.external ? ' target="_blank" rel="noopener"' : '';
+  // Poster text for the hero. Falls back to the event's name fields.
+  const poster = { overline: ev.kicker, title: ev.headline, ...(ev.poster || {}) };
 
   const stops = ev.stops.map((s) => {
     const p = parts(s.date);
@@ -150,50 +152,61 @@ const eventPage = (ev) => {
           </li>`;
   }).join('\n');
 
-  return `${head({ title: `${ev.name} | Full Volume Events`, description: ev.description, url: `/events/${ev.slug}`, image: ev.image, draft: ev.draft })}${header({
+  return `${head({ title: `${ev.name} | Full Volume Events`, description: ev.description, url: `/events/${ev.slug}`, image: ev.shareImage || ev.image, draft: ev.draft })}${header({
     links: [['#about', 'About'], ['#dates', many ? 'Tour dates' : 'Date and venue'], ['/events', 'All events']],
     cta,
   })}
   <main id="main">
 
-    <!-- Hero -->
-    <section class="ev-hero" aria-labelledby="event-title">
-      ${media(ev, 'ev-hero__media')}
-      <div class="wrap ev-hero__content">
-        <p class="eyebrow eyebrow--tan">${esc(ev.eyebrow)}</p>
-        <h1 class="ev-hero__title" id="event-title">${ev.kicker ? `<span class="ev-hero__kicker">${esc(ev.kicker)}</span>` : ''}${esc(ev.headline)}</h1>
-        <p class="ev-hero__tagline">${esc(ev.tagline)}</p>
-        <dl class="ev-hero__facts">
-          <div><dt>When</dt><dd>${esc(ev.dateLabel)}</dd></div>
-          <div><dt>Where</dt><dd>${esc(ev.locationLabel)}</dd></div>
-          <div><dt>Tickets</dt><dd>${esc(ev.tickets.status)}</dd></div>
-        </dl>
-        <div class="ev-hero__actions">
+    <!-- Poster-style hero: face large and centred, poster text, then the buttons -->
+    <section class="ph${ev.image ? '' : ' ph--empty'}" aria-labelledby="event-title" style="--focus-x:${esc(ev.imageFocusX || '50%')};--chars:${Math.max(poster.title.length, 6)}">
+${ev.image ? `      <div class="ph__backdrop" aria-hidden="true"><img src="${esc(ev.imageSmall || ev.image)}" alt=""></div>
+      <div class="ph__photo"><img src="${esc(ev.image)}"${ev.imageSmall ? ` srcset="${esc(ev.imageSmall)} 960w, ${esc(ev.image)} 1440w" sizes="(min-width: 700px) 1000px, 172vw"` : ''} alt="${esc(ev.imageAlt || ev.headline)}" fetchpriority="high"></div>
+      <span class="ph__ring ph__ring--a" aria-hidden="true"></span>
+      <span class="ph__ring ph__ring--b" aria-hidden="true"></span>
+` : ''}      <div class="wrap ph__content">
+        <h1 class="ph__h1" id="event-title">
+          ${poster.overline ? `<span class="ph__overline">${esc(poster.overline)}</span>` : ''}
+          <span class="ph__title">${esc(poster.title)}</span>
+          ${poster.band ? `<span class="ph__band"><span>${esc(poster.band)}</span></span>` : ''}
+        </h1>
+        ${poster.strap ? `<p class="ph__strap"><span>${esc(poster.strap)}</span></p>` : ''}
+        <div class="ph__logos">
+${(ev.partners || []).map((pt) => `          <img src="${esc(pt.logo)}" alt="${esc(pt.name)}">\n          <i aria-hidden="true"></i>`).join('\n')}
+          <svg class="logo__img" viewBox="0 0 582 300" role="img" aria-label="Full Volume"><use href="#i-logo"/></svg>
+        </div>
+        <div class="ph__actions">
           <a class="btn btn--tan btn--lg" href="${cta.href}"${ctaAttrs}>${esc(cta.label)} <svg aria-hidden="true"><use href="#i-up"/></svg></a>
           <a class="btn btn--ghost btn--lg" href="#dates">${many ? 'See tour dates' : 'Date and venue'}</a>
         </div>
       </div>
     </section>
 
-    <!-- About the event -->
-    <section class="section section--cream" id="about" aria-labelledby="about-title">
+    <!-- About the event: carries the rest of the details -->
+    <section class="section section--black ev-about-wrap" id="about" aria-labelledby="about-title">
       <div class="wrap ev-about">
         <div>
-          <p class="eyebrow" data-reveal>About the event</p>
+          <p class="eyebrow eyebrow--tan" data-reveal>${esc(ev.name)}</p>
           <h2 class="h2" id="about-title" data-reveal>${esc(ev.about.heading)}</h2>
+          <p class="ev-about__tagline" data-reveal>${esc(ev.tagline)}</p>
         </div>
         <div class="ev-about__copy">
+          <dl class="ev-facts" data-reveal>
+            <div><dt>When</dt><dd>${esc(ev.dateLabel)}</dd></div>
+            <div><dt>Where</dt><dd>${esc(ev.locationLabel)}</dd></div>
+            <div><dt>Tickets</dt><dd>${esc(ev.tickets.status)}</dd></div>
+          </dl>
 ${ev.about.paragraphs.map((p, i) => `          <p class="${i === 0 ? 'lede' : 'body'}" data-reveal>${esc(p)}</p>`).join('\n')}
-          <a class="btn btn--ink btn--lg" href="${cta.href}"${ctaAttrs} data-reveal>${esc(cta.label)} <svg aria-hidden="true"><use href="#i-up"/></svg></a>
+          <a class="btn btn--tan btn--lg" href="${cta.href}"${ctaAttrs} data-reveal>${esc(cta.label)} <svg aria-hidden="true"><use href="#i-up"/></svg></a>
         </div>
       </div>
     </section>
 
     <!-- Dates -->
-    <section class="section section--ink" id="dates" aria-labelledby="dates-title">
+    <section class="section section--cream" id="dates" aria-labelledby="dates-title">
       <div class="wrap">
         <header class="section-head">
-          <p class="eyebrow eyebrow--tan" data-reveal>${esc(ev.dateLabel)}</p>
+          <p class="eyebrow" data-reveal>${esc(ev.dateLabel)}</p>
           <h2 class="h2" id="dates-title" data-reveal>${esc(ev.datesHeading || (many ? 'Tour dates' : 'Date and venue'))}</h2>
         </header>
         <ol class="stops${many ? ' stops--wide' : ''}">
