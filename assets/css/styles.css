@@ -1385,9 +1385,14 @@ button { cursor: pointer; }
   gap: clamp(1rem, 3vw, 1.75rem);
   margin-top: clamp(1.25rem, 2.4vw, 1.6rem);
 }
-.ph__logos img { height: clamp(2.75rem, 6vw, 3.5rem); width: auto; }
-.ph__logos i { width: 1px; height: clamp(2.75rem, 6vw, 3.75rem); background: rgba(239, 234, 224, 0.6); }
-.ph__logos .logo__img { height: clamp(2.5rem, 5.4vw, 3.25rem); }
+.ph__logos-label {
+  font-size: clamp(0.6875rem, 1.6vw, 0.875rem);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+.ph__logos img { height: clamp(4rem, 10vw, 5.5rem); width: auto; }
+.ph__logos i { width: 1px; height: clamp(3.5rem, 8vw, 4.75rem); background: rgba(239, 234, 224, 0.6); }
 .ph__actions { display: grid; gap: 0.75rem; width: 100%; margin-top: clamp(1.5rem, 3vw, 1.9rem); }
 @media (min-width: 560px) {
   .ph__actions { display: flex; justify-content: center; width: auto; }

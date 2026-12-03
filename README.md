@@ -61,7 +61,7 @@ That writes `events/index.html` (the listing at `/events`) and `events/<slug>.ht
 | `imageFocusX` | Where the face sits across the photo, as a percentage from the left, so it lands in the centre of the hero |
 | `imagePosition` | Which part of the photo the listing card keeps in frame, e.g. `center 30%` |
 | `shareImage` | 1200×630 image for link previews |
-| `partners` | Co-presenter logos shown beside the Full Volume logo: `name` and `logo` (a white-on-transparent image) |
+| `partners`, `partnersLabel` | Logos shown in the hero under the strapline, with a label beside them such as "Sponsored by": each has a `name` and a `logo` (a white-on-transparent image) |
 | `tickets.url` | Set to the ticket page to make the main Buy tickets buttons go there. While `null`, they scroll to the dates list |
 | `stops[].ticketUrl` | Per-city ticket link. While `null`, that city shows "Tickets soon" instead of a button |
 | `stops[].venue` | Shown beside the date once set |
