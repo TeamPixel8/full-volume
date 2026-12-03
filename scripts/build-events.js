@@ -20,7 +20,7 @@ const outDir = path.join(root, 'events');
 const SITE = 'https://www.fullvolumelive.com';
 const FORM_KEY = 'ceda5191-7426-4e77-84bf-3ce47eda93f3'; // Web3Forms, public by design
 const FALLBACK_EMAIL = 'info@fullvolumelive.com';
-const ASSET_V = { css: 8, js: 8 };
+const ASSET_V = { css: 9, js: 8 };
 
 const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -161,7 +161,7 @@ const eventPage = (ev) => {
     <!-- Poster-style hero: face large and centred, poster text, then the buttons -->
     <section class="ph${ev.image ? '' : ' ph--empty'}" aria-labelledby="event-title" style="--focus-x:${esc(ev.imageFocusX || '50%')};--chars:${Math.max(poster.title.length, 6)}">
 ${ev.image ? `      <div class="ph__backdrop" aria-hidden="true"><img src="${esc(ev.imageSmall || ev.image)}" alt=""></div>
-      <div class="ph__photo"><img src="${esc(ev.image)}"${ev.imageSmall ? ` srcset="${esc(ev.imageSmall)} 960w, ${esc(ev.image)} 1440w" sizes="(min-width: 700px) 1000px, 172vw"` : ''} alt="${esc(ev.imageAlt || ev.headline)}" fetchpriority="high"></div>
+      <div class="ph__photo"><img src="${esc(ev.image)}"${ev.imageSmall ? ` srcset="${esc(ev.imageSmall)} 960w, ${esc(ev.image)} 1440w" sizes="(min-width: 700px) 1200px, 200vw"` : ''} alt="${esc(ev.imageAlt || ev.headline)}" fetchpriority="high"></div>
       <span class="ph__ring ph__ring--a" aria-hidden="true"></span>
       <span class="ph__ring ph__ring--b" aria-hidden="true"></span>
 ` : ''}      <div class="wrap ph__content">
@@ -197,7 +197,6 @@ ${(ev.partners || []).map((pt) => `          <img src="${esc(pt.logo)}" alt="${e
             <div><dt>Tickets</dt><dd>${esc(ev.tickets.status)}</dd></div>
           </dl>
 ${ev.about.paragraphs.map((p, i) => `          <p class="${i === 0 ? 'lede' : 'body'}" data-reveal>${esc(p)}</p>`).join('\n')}
-          <a class="btn btn--tan btn--lg" href="${cta.href}"${ctaAttrs} data-reveal>${esc(cta.label)} <svg aria-hidden="true"><use href="#i-up"/></svg></a>
         </div>
       </div>
     </section>
