@@ -20,7 +20,7 @@ const outDir = path.join(root, 'events');
 const SITE = 'https://www.fullvolumelive.com';
 const FORM_KEY = 'ceda5191-7426-4e77-84bf-3ce47eda93f3'; // Web3Forms, public by design
 const FALLBACK_EMAIL = 'info@fullvolumelive.com';
-const ASSET_V = { css: 11, js: 10 };
+const ASSET_V = { css: 12, js: 10 };
 
 const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -213,15 +213,12 @@ ${stops}
     </section>
 
     <!-- The page's one form -->
-    <section class="section section--tan contact" id="media" aria-labelledby="form-title">
+    <section class="section section--tan contact" id="${esc(ev.form.id || 'enquire')}" aria-labelledby="form-title">
       <div class="wrap contact__grid">
         <div class="contact__copy">
           <p class="eyebrow eyebrow--ink" data-reveal>${esc(ev.form.eyebrow)}</p>
           <h2 class="h2" id="form-title" data-reveal>${esc(ev.form.heading)}</h2>
           <p class="lede" data-reveal>${esc(ev.form.text)}</p>
-          <ul class="ev-asks" data-reveal>
-            <li><a href="/#contact">Want to become a sponsor? Contact us <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          </ul>
         </div>
 
         <form class="form" data-form action="https://api.web3forms.com/submit" method="post" novalidate data-reveal
@@ -243,7 +240,7 @@ ${stops}
           </div>
           <div class="field">
             <label for="t-email">Email address</label>
-            <input id="t-email" name="email" type="email" placeholder="you@outlet.com" autocomplete="email" inputmode="email" required>
+            <input id="t-email" name="email" type="email" placeholder="${esc(ev.form.emailPlaceholder || 'you@email.com')}" autocomplete="email" inputmode="email" required>
             <p class="field__error" id="t-email-error" hidden>Please add a valid email address.</p>
           </div>
           <div class="field">
@@ -254,14 +251,14 @@ ${stops}
           <div class="field${many ? '' : ' field--full'}">
             <label for="t-org">${esc(ev.form.organisationLabel)}</label>
             <input id="t-org" name="organisation" type="text" placeholder="${esc(ev.form.organisationPlaceholder)}" autocomplete="organization" required>
-            <p class="field__error" id="t-org-error" hidden>Please tell us who you’re with.</p>
+            <p class="field__error" id="t-org-error" hidden>${esc(ev.form.organisationError || 'Please tell us who you’re with.')}</p>
           </div>
 ${many ? `          <div class="field">
-            <label for="t-city">City</label>
+            <label for="t-city">${esc(ev.form.cityLabel || 'City')}</label>
             <div class="select">
               <select id="t-city" name="city" required>
                 <option value="">Select a city</option>
-${ev.stops.map((s) => `                <option>${esc(s.city)}</option>`).join('\n')}
+${ev.form.cityAllOption ? `                <option>${esc(ev.form.cityAllOption)}</option>\n` : ''}${ev.stops.map((s) => `                <option>${esc(s.city)}</option>`).join('\n')}
               </select>
             </div>
             <p class="field__error" id="t-city-error" hidden>Please choose a city.</p>

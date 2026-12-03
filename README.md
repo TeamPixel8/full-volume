@@ -69,7 +69,7 @@ That writes `events/index.html` (the listing at `/events`) and `events/<slug>.ht
 
 One stop makes a single-date event (no city dropdown); several make a tour.
 
-Each event page has one form, described by the `form` block in its data file (currently a media pass request). It posts to Web3Forms with the same access key as the home page form. Sponsor enquiries link to the home page contact form.
+Each event page has one form, described by the `form` block in its data file (currently a sponsorship enquiry). It posts to Web3Forms with the same access key as the home page form.
 
 Events is in the main menu and footer of every page. The header, mobile menu and footer of the events pages are generated to match the home page; if the home page menu changes, update `NAV`, `MENU` and `FOOT` at the top of `scripts/build-events.js` and rebuild. The build also rewrites `sitemap.xml` with every event that is not a draft.
 

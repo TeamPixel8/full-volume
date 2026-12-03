@@ -1543,20 +1543,6 @@ button { cursor: pointer; }
   .section--cream .stop__cta:hover { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
 }
 
-.ev-asks { display: grid; gap: 0.1rem; margin-top: 0.75rem; border-top: 1px solid rgba(33, 31, 29, 0.25); }
-.ev-asks a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.95rem 0;
-  border-bottom: 1px solid rgba(33, 31, 29, 0.25);
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-.ev-asks svg { width: 1.1rem; height: 1.1rem; flex: none; transition: transform 0.3s var(--ease); }
-.ev-asks a:hover svg { transform: translateX(4px); }
-
 /* Listing page cards */
 .ev-list { background: var(--ink); color: var(--on-ink); padding-bottom: var(--section); }
 .ev-cards { display: grid; gap: 1.25rem; }

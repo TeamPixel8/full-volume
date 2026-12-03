@@ -85,16 +85,21 @@
     }
   ],
   "form": {
-    "eyebrow": "Media",
-    "heading": "Request a media pass.",
-    "text": "Covering the tour? Tell us who you are and which city you’d like to attend, and we’ll be in touch about media access.",
-    "organisationLabel": "Media outlet",
-    "organisationPlaceholder": "Publication, channel or outlet",
-    "messageLabel": "Tell us about your coverage",
-    "messagePlaceholder": "What you plan to cover and where it will run",
-    "submitLabel": "Request a media pass",
-    "success": "Thanks, your request is with us. We’ll be in touch about media access.",
-    "subject": "Media pass request"
+    "id": "sponsorship",
+    "eyebrow": "Sponsorship",
+    "heading": "Sponsor the tour.",
+    "text": "Put your brand in front of fans in seven cities. Tell us about your company and we’ll send you the sponsorship opportunities.",
+    "emailPlaceholder": "you@company.com",
+    "organisationLabel": "Company or brand",
+    "organisationPlaceholder": "Company name",
+    "organisationError": "Please add your company or brand.",
+    "cityLabel": "City you’re interested in",
+    "cityAllOption": "All cities",
+    "messageLabel": "Tell us what you have in mind",
+    "messagePlaceholder": "Your goals, the kind of partnership you’re after, or any questions",
+    "submitLabel": "Ask about sponsorship",
+    "success": "Thanks, that’s with us now. We’ll be in touch with the sponsorship opportunities.",
+    "subject": "Sponsorship enquiry"
   },
   "description": "Kahani Ke Peechay with Sheheryar Munawar: a live conversation in seven cities across the United States and Canada, 22 to 31 January 2027."
 }
