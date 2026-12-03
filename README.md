@@ -62,14 +62,14 @@ That writes `events/index.html` (the listing at `/events`) and `events/<slug>.ht
 | `imagePosition` | Which part of the photo the listing card keeps in frame, e.g. `center 30%` |
 | `shareImage` | 1200×630 image for link previews |
 | `partners` | Co-presenter logos shown beside the Full Volume logo: `name` and `logo` (a white-on-transparent image) |
-| `tickets.url` | Set to the ticket page to make every main Buy tickets button go there. While `null`, they scroll to the signup form |
-| `stops[].ticketUrl` | Per-city ticket link. While `null`, that city's button scrolls to the form with the city filled in |
+| `tickets.url` | Set to the ticket page to make the main Buy tickets buttons go there. While `null`, they scroll to the dates list |
+| `stops[].ticketUrl` | Per-city ticket link. While `null`, that city shows "Tickets soon" instead of a button |
 | `stops[].venue` | Shown beside the date once set |
 | `draft` | `true` keeps the page out of search engines and the sitemap |
 
 One stop makes a single-date event (no city dropdown); several make a tour.
 
-Each event page has one form. It is a ticket signup by default, and choosing Sponsorship or Media pass turns it into an enquiry with a message box. It posts to Web3Forms with the same access key as the home page form.
+Each event page has one form, described by the `form` block in its data file (currently a media pass request). It posts to Web3Forms with the same access key as the home page form. Sponsor enquiries link to the home page contact form.
 
 Events is in the main menu and footer of every page. The header, mobile menu and footer of the events pages are generated to match the home page; if the home page menu changes, update `NAV`, `MENU` and `FOOT` at the top of `scripts/build-events.js` and rebuild. The build also rewrites `sitemap.xml` with every event that is not a draft.
 

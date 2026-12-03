@@ -20,7 +20,7 @@ const outDir = path.join(root, 'events');
 const SITE = 'https://www.fullvolumelive.com';
 const FORM_KEY = 'ceda5191-7426-4e77-84bf-3ce47eda93f3'; // Web3Forms, public by design
 const FALLBACK_EMAIL = 'info@fullvolumelive.com';
-const ASSET_V = { css: 10, js: 9 };
+const ASSET_V = { css: 11, js: 10 };
 
 const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -133,7 +133,7 @@ const eventPage = (ev) => {
   const many = ev.stops.length > 1;
   const cta = ev.tickets.url
     ? { href: ev.tickets.url, label: ev.tickets.label, external: true }
-    : { href: '#tickets', label: ev.tickets.label };
+    : { href: '#dates', label: ev.tickets.label };
   const ctaAttrs = cta.external ? ' target="_blank" rel="noopener"' : '';
   // Poster text for the hero. Falls back to the event's name fields.
   const poster = { overline: ev.kicker, title: ev.headline, ...(ev.poster || {}) };
@@ -142,7 +142,7 @@ const eventPage = (ev) => {
     const p = parts(s.date);
     const action = s.ticketUrl
       ? `<a class="stop__cta" href="${esc(s.ticketUrl)}" target="_blank" rel="noopener">${esc(ev.tickets.label)} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>`
-      : `<a class="stop__cta" href="#tickets" data-city="${esc(s.city)}">${esc(ev.tickets.label)} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>`;
+      : `<span class="stop__soon">${esc(ev.tickets.soonLabel || 'Tickets soon')}</span>`;
     return `          <li class="stop" data-reveal>
             <time class="stop__date" datetime="${s.date}"><span>${p.day.slice(0, 3)}</span><b>${p.date}</b><span>${p.month.slice(0, 3)}</span></time>
             <div class="stop__body">
@@ -212,16 +212,15 @@ ${stops}
       </div>
     </section>
 
-    <!-- One form: ticket signup, sponsors and media -->
-    <section class="section section--tan contact" id="tickets" aria-labelledby="tickets-title">
+    <!-- The page's one form -->
+    <section class="section section--tan contact" id="media" aria-labelledby="form-title">
       <div class="wrap contact__grid">
         <div class="contact__copy">
           <p class="eyebrow eyebrow--ink" data-reveal>${esc(ev.form.eyebrow)}</p>
-          <h2 class="h2" id="tickets-title" data-reveal>${esc(ev.form.heading)}</h2>
+          <h2 class="h2" id="form-title" data-reveal>${esc(ev.form.heading)}</h2>
           <p class="lede" data-reveal>${esc(ev.form.text)}</p>
           <ul class="ev-asks" data-reveal>
-            <li><a href="#tickets" data-interest="Sponsorship">Want to become a sponsor? <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-            <li><a href="#tickets" data-interest="Media pass">Looking for a media pass? <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="/#contact">Want to become a sponsor? Contact us <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
           </ul>
         </div>
 
@@ -229,7 +228,7 @@ ${stops}
               data-fallback-email="${FALLBACK_EMAIL}"
               data-success="${esc(ev.form.success)}">
           <input type="hidden" name="access_key" value="${FORM_KEY}">
-          <input type="hidden" name="subject" value="Event signup: ${esc(ev.name)}">
+          <input type="hidden" name="subject" value="${esc(ev.form.subject)}: ${esc(ev.name)}">
           <input type="hidden" name="from_name" value="Full Volume website">
           <input type="hidden" name="event" value="${esc(ev.name)}">
           <div class="field">
@@ -244,7 +243,7 @@ ${stops}
           </div>
           <div class="field">
             <label for="t-email">Email address</label>
-            <input id="t-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" inputmode="email" required>
+            <input id="t-email" name="email" type="email" placeholder="you@outlet.com" autocomplete="email" inputmode="email" required>
             <p class="field__error" id="t-email-error" hidden>Please add a valid email address.</p>
           </div>
           <div class="field">
@@ -252,37 +251,32 @@ ${stops}
             <input id="t-phone" name="phone" type="tel" placeholder="Phone number" autocomplete="tel" inputmode="tel" required>
             <p class="field__error" id="t-phone-error" hidden>Please add a phone number.</p>
           </div>
+          <div class="field${many ? '' : ' field--full'}">
+            <label for="t-org">${esc(ev.form.organisationLabel)}</label>
+            <input id="t-org" name="organisation" type="text" placeholder="${esc(ev.form.organisationPlaceholder)}" autocomplete="organization" required>
+            <p class="field__error" id="t-org-error" hidden>Please tell us who you’re with.</p>
+          </div>
 ${many ? `          <div class="field">
             <label for="t-city">City</label>
             <div class="select">
               <select id="t-city" name="city" required>
-                <option value="">Select your city</option>
+                <option value="">Select a city</option>
 ${ev.stops.map((s) => `                <option>${esc(s.city)}</option>`).join('\n')}
               </select>
             </div>
             <p class="field__error" id="t-city-error" hidden>Please choose a city.</p>
           </div>
 ` : `          <input type="hidden" name="city" value="${esc(ev.stops[0].city)}">
-`}          <div class="field${many ? '' : ' field--full'}">
-            <label for="t-interest">I’m interested in</label>
-            <div class="select">
-              <select id="t-interest" name="interest">
-                <option>Tickets</option>
-                <option>Sponsorship</option>
-                <option>Media pass</option>
-              </select>
-            </div>
-          </div>
-          <div class="field field--full" data-interest-extra>
-            <label for="t-message">Tell us more</label>
-            <textarea id="t-message" name="message" rows="3" placeholder="Your company or outlet, and what you have in mind"></textarea>
+`}          <div class="field field--full">
+            <label for="t-message">${esc(ev.form.messageLabel)}</label>
+            <textarea id="t-message" name="message" rows="3" placeholder="${esc(ev.form.messagePlaceholder)}"></textarea>
           </div>
           <div class="hp" aria-hidden="true">
             <label for="t-botcheck">Leave this unticked</label>
             <input id="t-botcheck" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off">
           </div>
           <button class="btn btn--ink btn--lg field--full" type="submit">
-            <span data-submit-label data-label-tickets="${esc(ev.form.submitLabel)}" data-label-other="Send enquiry">${esc(ev.form.submitLabel)}</span> <svg aria-hidden="true"><use href="#i-up"/></svg>
+            <span data-submit-label>${esc(ev.form.submitLabel)}</span> <svg aria-hidden="true"><use href="#i-up"/></svg>
           </button>
           <p class="form__status field--full" role="status" aria-live="polite" hidden></p>
         </form>

@@ -231,23 +231,8 @@
     });
   };
   preselect('city', '#t-city');
-  preselect('interest', '#t-interest');
 
-  /* ---------- Event form: the message box only shows for sponsor and media enquiries ---------- */
-  const interest = $('#t-interest');
-  const interestExtra = $('[data-interest-extra]');
-  if (interest && interestExtra) {
-    const submitLabel = $('[data-label-tickets]');
-    const syncInterest = () => {
-      const tickets = interest.value === 'Tickets';
-      interestExtra.hidden = tickets;
-      if (submitLabel) submitLabel.textContent = tickets ? submitLabel.dataset.labelTickets : submitLabel.dataset.labelOther;
-    };
-    interest.addEventListener('change', syncInterest);
-    syncInterest();
-  }
-
-  /* ---------- Forms (enquiries, ticket signup, sponsors and media) ---------- */
+  /* ---------- Forms (home page enquiries and event forms) ---------- */
   const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const isValid = (input) => {
     const value = input.value.trim();
@@ -325,7 +310,6 @@
       } finally {
         submit.disabled = false;
         label.textContent = idleLabel;
-        if (interest && form.contains(interest)) interest.dispatchEvent(new Event('change', { bubbles: true }));
       }
     });
   });

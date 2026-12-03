@@ -29,7 +29,8 @@
   "tickets": {
     "label": "Buy tickets",
     "url": null,
-    "status": "On sale soon"
+    "status": "On sale soon",
+    "soonLabel": "Tickets soon"
   },
   "about": {
     "heading": "Beyond the screen.",
@@ -84,11 +85,16 @@
     }
   ],
   "form": {
-    "eyebrow": "Tickets",
-    "heading": "Tickets go live soon.",
-    "text": "Leave your details and we’ll email you as soon as tickets for your city are live.",
-    "submitLabel": "Tell me when tickets are live",
-    "success": "You’re on the list. We’ll email you as soon as tickets for your city are live."
+    "eyebrow": "Media",
+    "heading": "Request a media pass.",
+    "text": "Covering the tour? Tell us who you are and which city you’d like to attend, and we’ll be in touch about media access.",
+    "organisationLabel": "Media outlet",
+    "organisationPlaceholder": "Publication, channel or outlet",
+    "messageLabel": "Tell us about your coverage",
+    "messagePlaceholder": "What you plan to cover and where it will run",
+    "submitLabel": "Request a media pass",
+    "success": "Thanks, your request is with us. We’ll be in touch about media access.",
+    "subject": "Media pass request"
   },
   "description": "Kahani Ke Peechay with Sheheryar Munawar: a live conversation in seven cities across the United States and Canada, 22 to 31 January 2027."
 }
