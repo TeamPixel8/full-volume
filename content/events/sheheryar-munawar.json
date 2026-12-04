@@ -2,10 +2,10 @@
   "slug": "sheheryar-munawar",
   "draft": false,
   "name": "Kahani Ke Peechay with Sheheryar Munawar",
-  "kicker": "Kahani Ke Peechay with",
+  "kicker": null,
   "headline": "Sheheryar Munawar",
   "tagline": "A live conversation with Sheheryar Munawar.",
-  "eyebrow": "North America Tour · January 2027",
+  "eyebrow": "Kahani Ke Peechay Tour · January 2027",
   "dateLabel": "22 to 31 January 2027",
   "locationLabel": "7 cities across the USA and Canada",
   "image": "/assets/img/events/sheheryar-munawar-1440.webp",
@@ -27,6 +27,7 @@
       "logo": "/assets/img/events/amax-travel.png"
     }
   ],
+  "showFullVolumeLogo": true,
   "tickets": {
     "label": "Buy tickets",
     "url": null,
@@ -98,7 +99,7 @@
     "success": "You’re on the list. We’ll be in touch as soon as tickets for your city go on sale.",
     "subject": "Ticket signup",
     "sponsorLink": "Want to sponsor the tour? Contact us",
-    "sheetUrl": null
+    "sheetUrl": "https://script.google.com/macros/s/AKfycbwJ7EHfVEaHExPBTUCg2PVRk1ugE5TVU_i4h1pHYhQupx5D0tspiZUJ4wsHtWdphll-gA/exec"
   },
   "description": "Kahani Ke Peechay with Sheheryar Munawar: a live conversation in seven cities across the United States and Canada, 22 to 31 January 2027."
 }

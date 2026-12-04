@@ -20,7 +20,7 @@ const outDir = path.join(root, 'events');
 const SITE = 'https://www.fullvolumelive.com';
 const FORM_KEY = 'ceda5191-7426-4e77-84bf-3ce47eda93f3'; // Web3Forms, public by design
 const FALLBACK_EMAIL = 'info@fullvolumelive.com';
-const ASSET_V = { css: 15, js: 11 };
+const ASSET_V = { css: 16, js: 11 };
 
 const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -174,8 +174,10 @@ ${ev.image ? `      <div class="ph__backdrop" aria-hidden="true"><img src="${esc
         ${poster.strap ? `<p class="ph__strap"><span>${esc(poster.strap)}</span></p>` : ''}
 ${(ev.partners || []).length ? `        <div class="ph__logos">
           <span class="ph__logos-label">${esc(ev.partnersLabel || 'Presented by')}</span>
+          <i class="ph__logos-rule" aria-hidden="true"></i>
+${ev.partners.map((pt) => `          <img src="${esc(pt.logo)}" alt="${esc(pt.name)}">`).join('\n          <i aria-hidden="true"></i>\n')}${ev.showFullVolumeLogo ? `
           <i aria-hidden="true"></i>
-${ev.partners.map((pt) => `          <img src="${esc(pt.logo)}" alt="${esc(pt.name)}">`).join('\n')}
+          <svg class="logo__img" viewBox="0 0 582 300" role="img" aria-label="Full Volume"><use href="#i-logo"/></svg>` : ''}
         </div>` : ''}
         <div class="ph__actions">
           <a class="btn btn--tan btn--lg" href="${cta.href}"${ctaAttrs}>${esc(cta.label)} <svg aria-hidden="true"><use href="#i-up"/></svg></a>
