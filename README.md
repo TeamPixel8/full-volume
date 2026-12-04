@@ -9,6 +9,7 @@ index.html              The page (all copy lives here)
 content/events/         One JSON file per event
 events/                 Generated events pages (do not edit by hand)
 scripts/build-events.js Builds events/ from content/events/
+docs/                   Google Apps Script for collecting signups in a Sheet
 assets/css/styles.css   Styles
 assets/js/main.js       Menu, work filter, talent carousel, stats, form
 assets/img/             Photography (WebP) and the social share image
@@ -56,20 +57,22 @@ That writes `events/index.html` (the listing at `/events`) and `events/<slug>.ht
 
 | Field | What it does |
 | --- | --- |
-| `poster` | The hero text, laid out like the event poster: `overline`, `title`, `band` and `strap` |
+| `poster` | The hero text, laid out like the event poster: `kicker` (the tour or event name, shown as a badge above the name), `overline`, `title`, `band` and `strap` |
 | `image`, `imageSmall` | Hero photo (a portrait, about 1440 px wide) and a 960 px copy for phones, in `assets/img/events/`. While `null`, the hero shows the poster text on black |
 | `imageFocusX` | Where the face sits across the photo, as a percentage from the left, so it lands in the centre of the hero |
 | `imagePosition` | Which part of the photo the listing card keeps in frame, e.g. `center 30%` |
 | `shareImage` | 1200×630 image for link previews |
 | `partners`, `partnersLabel` | Logos shown in the hero under the strapline, with a label beside them such as "Sponsored by": each has a `name` and a `logo` (a white-on-transparent image) |
-| `tickets.url` | Set to the ticket page to make the main Buy tickets buttons go there. While `null`, they scroll to the dates list |
-| `stops[].ticketUrl` | Per-city ticket link. While `null`, that city shows "Tickets soon" instead of a button |
+| `tickets.url` | Set to the ticket page to make the main Buy tickets buttons go there. While `null`, they scroll to the form |
+| `stops[].ticketUrl` | Per-city ticket link. While `null`, that city's button scrolls to the form with the city filled in |
 | `stops[].venue` | Shown beside the date once set |
 | `draft` | `true` keeps the page out of search engines and the sitemap |
 
 One stop makes a single-date event (no city dropdown); several make a tour.
 
-Each event page has one form, described by the `form` block in its data file (currently a sponsorship enquiry). It posts to Web3Forms with the same access key as the home page form.
+Each event page has one form, described by the `form` block in its data file (currently a ticket signup: first name, last name, email, phone, city). Optional fields appear when their label is set (`organisationLabel`, `messageLabel`), and `sponsorLink` adds a link to the home page contact form.
+
+**Where signups go.** By default the form emails each submission through Web3Forms, the same as the home page form. That is fine for enquiries but poor for collecting a list, and the free plan is capped at a few hundred emails a month. To collect signups as rows in a Google Sheet instead, follow the steps at the top of `docs/ticket-signups-sheet.gs`, then set `form.sheetUrl` in the event's data file and rebuild. With a sheet connected, signups go to the sheet and only fall back to email if the sheet cannot be reached.
 
 Events is in the main menu and footer of every page. The header, mobile menu and footer of the events pages are generated to match the home page; if the home page menu changes, update `NAV`, `MENU` and `FOOT` at the top of `scripts/build-events.js` and rebuild. The build also rewrites `sitemap.xml` with every event that is not a draft.
 

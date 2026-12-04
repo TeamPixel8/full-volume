@@ -15,12 +15,13 @@
   "imagePosition": "center 30%",
   "shareImage": "/assets/img/events/sheheryar-munawar-og.jpg",
   "poster": {
+    "kicker": "Kahani Ke Peechay",
     "overline": "Sheheryar Munawar",
     "title": "Abu Bakar",
     "band": "North America Tour",
     "strap": "Coming to a city near you"
   },
-  "partnersLabel": "Sponsored by",
+  "partnersLabel": "Brought to you by",
   "partners": [
     {
       "name": "Amax Travel",
@@ -86,21 +87,19 @@
     }
   ],
   "form": {
-    "id": "sponsorship",
-    "eyebrow": "Sponsorship",
-    "heading": "Sponsor the tour.",
-    "text": "Put your brand in front of fans in seven cities. Tell us about your company and we’ll send you the sponsorship opportunities.",
-    "emailPlaceholder": "you@company.com",
-    "organisationLabel": "Company or brand",
-    "organisationPlaceholder": "Company name",
-    "organisationError": "Please add your company or brand.",
-    "cityLabel": "City you’re interested in",
-    "cityAllOption": "All cities",
-    "messageLabel": "Tell us what you have in mind",
-    "messagePlaceholder": "Your goals, the kind of partnership you’re after, or any questions",
-    "submitLabel": "Ask about sponsorship",
-    "success": "Thanks, that’s with us now. We’ll be in touch with the sponsorship opportunities.",
-    "subject": "Sponsorship enquiry"
+    "id": "tickets",
+    "kind": "Ticket signup",
+    "eyebrow": "Tickets",
+    "heading": "Be first in line.",
+    "text": "Tickets go on sale soon. Leave your details and we’ll let you know the moment your city is live.",
+    "emailPlaceholder": "you@email.com",
+    "cityLabel": "Your city",
+    "submitLabel": "Tell me when tickets go on sale",
+    "note": "We’ll only use your details to tell you when tickets for this tour go on sale.",
+    "success": "You’re on the list. We’ll be in touch as soon as tickets for your city go on sale.",
+    "subject": "Ticket signup",
+    "sponsorLink": "Want to sponsor the tour? Contact us",
+    "sheetUrl": null
   },
   "description": "Kahani Ke Peechay with Sheheryar Munawar: a live conversation in seven cities across the United States and Canada, 22 to 31 January 2027."
 }

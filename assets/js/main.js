@@ -294,15 +294,26 @@
       submit.disabled = true;
       label.textContent = 'Sending…';
 
-      try {
-        // Plain form post (no custom content type) so the browser sends it without a preflight.
-        const res = await fetch(form.action, {
-          method: 'POST',
-          headers: { Accept: 'application/json' },
-          body: data,
-        });
+      // Email route (Web3Forms). A plain form post, so the browser sends it without a preflight.
+      const sendEmail = async () => {
+        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
         const result = await res.json().catch(() => ({}));
-        if (!res.ok || result.success !== true) throw new Error(`Request failed: ${res.status}`);
+        if (!res.ok || result.success !== true) throw new Error(`Email route failed: ${res.status}`);
+      };
+      // Sheet route (Google Apps Script web app): adds the signup as a row in a spreadsheet.
+      const sendToSheet = async () => {
+        const row = new URLSearchParams();
+        data.forEach((value, key) => { if (key !== 'access_key' && key !== 'botcheck') row.append(key, value); });
+        row.append('page', window.location.href);
+        const res = await fetch(form.dataset.sheetUrl, { method: 'POST', body: row });
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok || result.ok !== true) throw new Error(`Sheet route failed: ${res.status}`);
+      };
+
+      try {
+        // With a sheet connected it is the main store; email is the fallback if the sheet can't be reached.
+        if (form.dataset.sheetUrl) await sendToSheet().catch(sendEmail);
+        else await sendEmail();
         form.reset();
         say(successText);
       } catch (err) {

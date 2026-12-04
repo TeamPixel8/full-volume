@@ -20,7 +20,7 @@ const outDir = path.join(root, 'events');
 const SITE = 'https://www.fullvolumelive.com';
 const FORM_KEY = 'ceda5191-7426-4e77-84bf-3ce47eda93f3'; // Web3Forms, public by design
 const FALLBACK_EMAIL = 'info@fullvolumelive.com';
-const ASSET_V = { css: 13, js: 10 };
+const ASSET_V = { css: 14, js: 11 };
 
 const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -133,16 +133,18 @@ const eventPage = (ev) => {
   const many = ev.stops.length > 1;
   const cta = ev.tickets.url
     ? { href: ev.tickets.url, label: ev.tickets.label, external: true }
-    : { href: '#dates', label: ev.tickets.label };
+    : { href: `#${ev.form.id || 'enquire'}`, label: ev.tickets.label };
   const ctaAttrs = cta.external ? ' target="_blank" rel="noopener"' : '';
   // Poster text for the hero. Falls back to the event's name fields.
-  const poster = { overline: ev.kicker, title: ev.headline, ...(ev.poster || {}) };
+  const poster = ev.poster || { overline: ev.kicker, title: ev.headline };
 
   const stops = ev.stops.map((s) => {
     const p = parts(s.date);
     const action = s.ticketUrl
       ? `<a class="stop__cta" href="${esc(s.ticketUrl)}" target="_blank" rel="noopener">${esc(ev.tickets.label)} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>`
-      : `<span class="stop__soon">${esc(ev.tickets.soonLabel || 'Tickets soon')}</span>`;
+      : (ev.form.cityLabel
+        ? `<a class="stop__cta" href="#${esc(ev.form.id || 'enquire')}" data-city="${esc(s.city)}">${esc(ev.tickets.label)} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>`
+        : `<span class="stop__soon">${esc(ev.tickets.soonLabel || 'Tickets soon')}</span>`);
     return `          <li class="stop" data-reveal>
             <time class="stop__date" datetime="${s.date}"><span>${p.day.slice(0, 3)}</span><b>${p.date}</b><span>${p.month.slice(0, 3)}</span></time>
             <div class="stop__body">
@@ -157,13 +159,14 @@ const eventPage = (ev) => {
   <main id="main">
 
     <!-- Poster-style hero: face large and centred, poster text, then the buttons -->
-    <section class="ph${ev.image ? '' : ' ph--empty'}" aria-labelledby="event-title" style="--focus-x:${esc(ev.imageFocusX || '50%')};--chars:${Math.max(poster.title.length, 6)}">
+    <section class="ph${ev.image ? '' : ' ph--empty'}${poster.kicker ? ' ph--kicker' : ''}" aria-labelledby="event-title" style="--focus-x:${esc(ev.imageFocusX || '50%')};--chars:${Math.max(poster.title.length, 6)}">
 ${ev.image ? `      <div class="ph__backdrop" aria-hidden="true"><img src="${esc(ev.imageSmall || ev.image)}" alt=""></div>
       <div class="ph__photo"><img src="${esc(ev.image)}"${ev.imageSmall ? ` srcset="${esc(ev.imageSmall)} 960w, ${esc(ev.image)} 1440w" sizes="(min-width: 700px) 1200px, 200vw"` : ''} alt="${esc(ev.imageAlt || ev.headline)}" fetchpriority="high"></div>
       <span class="ph__ring ph__ring--a" aria-hidden="true"></span>
       <span class="ph__ring ph__ring--b" aria-hidden="true"></span>
 ` : ''}      <div class="wrap ph__content">
         <h1 class="ph__h1" id="event-title">
+          ${poster.kicker ? `<span class="ph__kicker">${esc(poster.kicker)}</span>` : ''}
           ${poster.overline ? `<span class="ph__overline">${esc(poster.overline)}</span>` : ''}
           <span class="ph__title">${esc(poster.title)}</span>
           ${poster.band ? `<span class="ph__band"><span>${esc(poster.band)}</span></span>` : ''}
@@ -213,22 +216,25 @@ ${stops}
       </div>
     </section>
 
-    <!-- The page's one form -->
+    <!-- The page's one form. Its wording and optional fields come from the event's data file. -->
     <section class="section section--tan contact" id="${esc(ev.form.id || 'enquire')}" aria-labelledby="form-title">
       <div class="wrap contact__grid">
         <div class="contact__copy">
           <p class="eyebrow eyebrow--ink" data-reveal>${esc(ev.form.eyebrow)}</p>
           <h2 class="h2" id="form-title" data-reveal>${esc(ev.form.heading)}</h2>
           <p class="lede" data-reveal>${esc(ev.form.text)}</p>
-        </div>
+${ev.form.sponsorLink ? `          <p class="ev-aside" data-reveal><a href="/#contact">${esc(ev.form.sponsorLink)} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+` : ''}        </div>
 
         <form class="form" data-form action="https://api.web3forms.com/submit" method="post" novalidate data-reveal
-              data-fallback-email="${FALLBACK_EMAIL}"
+              data-fallback-email="${FALLBACK_EMAIL}"${ev.form.sheetUrl ? `
+              data-sheet-url="${esc(ev.form.sheetUrl)}"` : ''}
               data-success="${esc(ev.form.success)}">
           <input type="hidden" name="access_key" value="${FORM_KEY}">
           <input type="hidden" name="subject" value="${esc(ev.form.subject)}: ${esc(ev.name)}">
           <input type="hidden" name="from_name" value="Full Volume website">
           <input type="hidden" name="event" value="${esc(ev.name)}">
+          <input type="hidden" name="form" value="${esc(ev.form.kind || ev.form.subject)}">
           <div class="field">
             <label for="t-first">First name</label>
             <input id="t-first" name="first_name" type="text" placeholder="First name" autocomplete="given-name" required>
@@ -249,12 +255,12 @@ ${stops}
             <input id="t-phone" name="phone" type="tel" placeholder="Phone number" autocomplete="tel" inputmode="tel" required>
             <p class="field__error" id="t-phone-error" hidden>Please add a phone number.</p>
           </div>
-          <div class="field${many ? '' : ' field--full'}">
+${ev.form.organisationLabel ? `          <div class="field${many ? '' : ' field--full'}">
             <label for="t-org">${esc(ev.form.organisationLabel)}</label>
-            <input id="t-org" name="organisation" type="text" placeholder="${esc(ev.form.organisationPlaceholder)}" autocomplete="organization" required>
+            <input id="t-org" name="organisation" type="text" placeholder="${esc(ev.form.organisationPlaceholder || '')}" autocomplete="organization" required>
             <p class="field__error" id="t-org-error" hidden>${esc(ev.form.organisationError || 'Please tell us who you’re with.')}</p>
           </div>
-${many ? `          <div class="field">
+` : ''}${many ? `          <div class="field${ev.form.organisationLabel ? '' : ' field--full'}">
             <label for="t-city">${esc(ev.form.cityLabel || 'City')}</label>
             <div class="select">
               <select id="t-city" name="city" required>
@@ -265,18 +271,19 @@ ${ev.form.cityAllOption ? `                <option>${esc(ev.form.cityAllOption)}
             <p class="field__error" id="t-city-error" hidden>Please choose a city.</p>
           </div>
 ` : `          <input type="hidden" name="city" value="${esc(ev.stops[0].city)}">
-`}          <div class="field field--full">
+`}${ev.form.messageLabel ? `          <div class="field field--full">
             <label for="t-message">${esc(ev.form.messageLabel)}</label>
-            <textarea id="t-message" name="message" rows="3" placeholder="${esc(ev.form.messagePlaceholder)}"></textarea>
+            <textarea id="t-message" name="message" rows="3" placeholder="${esc(ev.form.messagePlaceholder || '')}"></textarea>
           </div>
-          <div class="hp" aria-hidden="true">
+` : ''}          <div class="hp" aria-hidden="true">
             <label for="t-botcheck">Leave this unticked</label>
             <input id="t-botcheck" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off">
           </div>
           <button class="btn btn--ink btn--lg field--full" type="submit">
             <span data-submit-label>${esc(ev.form.submitLabel)}</span> <svg aria-hidden="true"><use href="#i-up"/></svg>
           </button>
-          <p class="form__status field--full" role="status" aria-live="polite" hidden></p>
+${ev.form.note ? `          <p class="form__note field--full">${esc(ev.form.note)}</p>
+` : ''}          <p class="form__status field--full" role="status" aria-live="polite" hidden></p>
         </form>
       </div>
     </section>

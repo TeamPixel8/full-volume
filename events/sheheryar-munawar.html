@@ -19,7 +19,7 @@
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=13">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=14">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -90,7 +90,7 @@
         <a href="/events" class="is-current" aria-current="page">Events</a>
       </nav>
 
-      <a class="btn btn--tan btn--sm header-cta" href="#dates">Buy tickets <svg aria-hidden="true"><use href="#i-up"/></svg></a>
+      <a class="btn btn--tan btn--sm header-cta" href="#tickets">Buy tickets <svg aria-hidden="true"><use href="#i-up"/></svg></a>
 
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
         <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -111,7 +111,7 @@
       <a href="/#contact"><span>08</span>Get in touch</a>
     </nav>
     <div class="wrap menu__foot">
-      <a class="btn btn--tan" href="#dates">Buy tickets <svg aria-hidden="true"><use href="#i-up"/></svg></a>
+      <a class="btn btn--tan" href="#tickets">Buy tickets <svg aria-hidden="true"><use href="#i-up"/></svg></a>
       <p>Brands. Experiences. Talent.</p>
     </div>
   </div>
@@ -119,25 +119,26 @@
   <main id="main">
 
     <!-- Poster-style hero: face large and centred, poster text, then the buttons -->
-    <section class="ph" aria-labelledby="event-title" style="--focus-x:52.5%;--chars:9">
+    <section class="ph ph--kicker" aria-labelledby="event-title" style="--focus-x:52.5%;--chars:9">
       <div class="ph__backdrop" aria-hidden="true"><img src="/assets/img/events/sheheryar-munawar-960.webp" alt=""></div>
       <div class="ph__photo"><img src="/assets/img/events/sheheryar-munawar-1440.webp" srcset="/assets/img/events/sheheryar-munawar-960.webp 960w, /assets/img/events/sheheryar-munawar-1440.webp 1440w" sizes="(min-width: 700px) 1200px, 200vw" alt="Sheheryar Munawar" fetchpriority="high"></div>
       <span class="ph__ring ph__ring--a" aria-hidden="true"></span>
       <span class="ph__ring ph__ring--b" aria-hidden="true"></span>
       <div class="wrap ph__content">
         <h1 class="ph__h1" id="event-title">
+          <span class="ph__kicker">Kahani Ke Peechay</span>
           <span class="ph__overline">Sheheryar Munawar</span>
           <span class="ph__title">Abu Bakar</span>
           <span class="ph__band"><span>North America Tour</span></span>
         </h1>
         <p class="ph__strap"><span>Coming to a city near you</span></p>
         <div class="ph__logos">
-          <span class="ph__logos-label">Sponsored by</span>
+          <span class="ph__logos-label">Brought to you by</span>
           <i aria-hidden="true"></i>
           <img src="/assets/img/events/amax-travel.png" alt="Amax Travel">
         </div>
         <div class="ph__actions">
-          <a class="btn btn--tan btn--lg" href="#dates">Buy tickets <svg aria-hidden="true"><use href="#i-up"/></svg></a>
+          <a class="btn btn--tan btn--lg" href="#tickets">Buy tickets <svg aria-hidden="true"><use href="#i-up"/></svg></a>
           <a class="btn btn--ghost btn--lg" href="#dates">See tour dates</a>
         </div>
       </div>
@@ -177,7 +178,7 @@
               <h3>Houston, TX</h3>
               <p>Friday, 22 January 2027</p>
             </div>
-            <span class="stop__soon">Tickets soon</span>
+            <a class="stop__cta" href="#tickets" data-city="Houston, TX">Buy tickets <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </li>
           <li class="stop" data-reveal>
             <time class="stop__date" datetime="2027-01-23"><span>Sat</span><b>23</b><span>Jan</span></time>
@@ -185,7 +186,7 @@
               <h3>Columbus, OH</h3>
               <p>Saturday, 23 January 2027</p>
             </div>
-            <span class="stop__soon">Tickets soon</span>
+            <a class="stop__cta" href="#tickets" data-city="Columbus, OH">Buy tickets <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </li>
           <li class="stop" data-reveal>
             <time class="stop__date" datetime="2027-01-24"><span>Sun</span><b>24</b><span>Jan</span></time>
@@ -193,7 +194,7 @@
               <h3>Chicago, IL</h3>
               <p>Sunday, 24 January 2027</p>
             </div>
-            <span class="stop__soon">Tickets soon</span>
+            <a class="stop__cta" href="#tickets" data-city="Chicago, IL">Buy tickets <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </li>
           <li class="stop" data-reveal>
             <time class="stop__date" datetime="2027-01-27"><span>Wed</span><b>27</b><span>Jan</span></time>
@@ -201,7 +202,7 @@
               <h3>Dallas, TX</h3>
               <p>Wednesday, 27 January 2027</p>
             </div>
-            <span class="stop__soon">Tickets soon</span>
+            <a class="stop__cta" href="#tickets" data-city="Dallas, TX">Buy tickets <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </li>
           <li class="stop" data-reveal>
             <time class="stop__date" datetime="2027-01-29"><span>Fri</span><b>29</b><span>Jan</span></time>
@@ -209,7 +210,7 @@
               <h3>New York, NY</h3>
               <p>Friday, 29 January 2027</p>
             </div>
-            <span class="stop__soon">Tickets soon</span>
+            <a class="stop__cta" href="#tickets" data-city="New York, NY">Buy tickets <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </li>
           <li class="stop" data-reveal>
             <time class="stop__date" datetime="2027-01-30"><span>Sat</span><b>30</b><span>Jan</span></time>
@@ -217,7 +218,7 @@
               <h3>New Jersey</h3>
               <p>Saturday, 30 January 2027</p>
             </div>
-            <span class="stop__soon">Tickets soon</span>
+            <a class="stop__cta" href="#tickets" data-city="New Jersey">Buy tickets <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </li>
           <li class="stop" data-reveal>
             <time class="stop__date" datetime="2027-01-31"><span>Sun</span><b>31</b><span>Jan</span></time>
@@ -225,28 +226,30 @@
               <h3>Toronto, ON</h3>
               <p>Sunday, 31 January 2027</p>
             </div>
-            <span class="stop__soon">Tickets soon</span>
+            <a class="stop__cta" href="#tickets" data-city="Toronto, ON">Buy tickets <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- The page's one form -->
-    <section class="section section--tan contact" id="sponsorship" aria-labelledby="form-title">
+    <!-- The page's one form. Its wording and optional fields come from the event's data file. -->
+    <section class="section section--tan contact" id="tickets" aria-labelledby="form-title">
       <div class="wrap contact__grid">
         <div class="contact__copy">
-          <p class="eyebrow eyebrow--ink" data-reveal>Sponsorship</p>
-          <h2 class="h2" id="form-title" data-reveal>Sponsor the tour.</h2>
-          <p class="lede" data-reveal>Put your brand in front of fans in seven cities. Tell us about your company and we’ll send you the sponsorship opportunities.</p>
+          <p class="eyebrow eyebrow--ink" data-reveal>Tickets</p>
+          <h2 class="h2" id="form-title" data-reveal>Be first in line.</h2>
+          <p class="lede" data-reveal>Tickets go on sale soon. Leave your details and we’ll let you know the moment your city is live.</p>
+          <p class="ev-aside" data-reveal><a href="/#contact">Want to sponsor the tour? Contact us <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
         </div>
 
         <form class="form" data-form action="https://api.web3forms.com/submit" method="post" novalidate data-reveal
               data-fallback-email="info@fullvolumelive.com"
-              data-success="Thanks, that’s with us now. We’ll be in touch with the sponsorship opportunities.">
+              data-success="You’re on the list. We’ll be in touch as soon as tickets for your city go on sale.">
           <input type="hidden" name="access_key" value="ceda5191-7426-4e77-84bf-3ce47eda93f3">
-          <input type="hidden" name="subject" value="Sponsorship enquiry: Kahani Ke Peechay with Sheheryar Munawar">
+          <input type="hidden" name="subject" value="Ticket signup: Kahani Ke Peechay with Sheheryar Munawar">
           <input type="hidden" name="from_name" value="Full Volume website">
           <input type="hidden" name="event" value="Kahani Ke Peechay with Sheheryar Munawar">
+          <input type="hidden" name="form" value="Ticket signup">
           <div class="field">
             <label for="t-first">First name</label>
             <input id="t-first" name="first_name" type="text" placeholder="First name" autocomplete="given-name" required>
@@ -259,7 +262,7 @@
           </div>
           <div class="field">
             <label for="t-email">Email address</label>
-            <input id="t-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" inputmode="email" required>
+            <input id="t-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" inputmode="email" required>
             <p class="field__error" id="t-email-error" hidden>Please add a valid email address.</p>
           </div>
           <div class="field">
@@ -267,17 +270,11 @@
             <input id="t-phone" name="phone" type="tel" placeholder="Phone number" autocomplete="tel" inputmode="tel" required>
             <p class="field__error" id="t-phone-error" hidden>Please add a phone number.</p>
           </div>
-          <div class="field">
-            <label for="t-org">Company or brand</label>
-            <input id="t-org" name="organisation" type="text" placeholder="Company name" autocomplete="organization" required>
-            <p class="field__error" id="t-org-error" hidden>Please add your company or brand.</p>
-          </div>
-          <div class="field">
-            <label for="t-city">City you’re interested in</label>
+          <div class="field field--full">
+            <label for="t-city">Your city</label>
             <div class="select">
               <select id="t-city" name="city" required>
                 <option value="">Select a city</option>
-                <option>All cities</option>
                 <option>Houston, TX</option>
                 <option>Columbus, OH</option>
                 <option>Chicago, IL</option>
@@ -289,17 +286,14 @@
             </div>
             <p class="field__error" id="t-city-error" hidden>Please choose a city.</p>
           </div>
-          <div class="field field--full">
-            <label for="t-message">Tell us what you have in mind</label>
-            <textarea id="t-message" name="message" rows="3" placeholder="Your goals, the kind of partnership you’re after, or any questions"></textarea>
-          </div>
           <div class="hp" aria-hidden="true">
             <label for="t-botcheck">Leave this unticked</label>
             <input id="t-botcheck" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off">
           </div>
           <button class="btn btn--ink btn--lg field--full" type="submit">
-            <span data-submit-label>Ask about sponsorship</span> <svg aria-hidden="true"><use href="#i-up"/></svg>
+            <span data-submit-label>Tell me when tickets go on sale</span> <svg aria-hidden="true"><use href="#i-up"/></svg>
           </button>
+          <p class="form__note field--full">We’ll only use your details to tell you when tickets for this tour go on sale.</p>
           <p class="form__status field--full" role="status" aria-live="polite" hidden></p>
         </form>
       </div>
@@ -330,6 +324,6 @@
     </div>
   </footer>
 
-  <script src="/assets/js/main.js?v=10" defer></script>
+  <script src="/assets/js/main.js?v=11" defer></script>
 </body>
 </html>
