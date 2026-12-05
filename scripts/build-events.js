@@ -20,7 +20,7 @@ const outDir = path.join(root, 'events');
 const SITE = 'https://www.fullvolumelive.com';
 const FORM_KEY = 'ceda5191-7426-4e77-84bf-3ce47eda93f3'; // Web3Forms, public by design
 const FALLBACK_EMAIL = 'info@fullvolumelive.com';
-const ASSET_V = { css: 18, js: 11 };
+const ASSET_V = { css: 19, js: 11 };
 
 const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -66,7 +66,7 @@ ${draft ? '  <meta name="robots" content="noindex, nofollow">\n' : ''}  <link re
 ${sprite}`;
 
 // Same menu and footer as the home page, with links pointing back to its sections.
-const NAV = [['/#about', 'Who we are'], ['/#services', 'What we do'], ['/#work', 'Work'], ['/#talent', 'Talent'], ['/#partners', 'Partners'], ['/events', 'Events']];
+const NAV = [['/#work', 'Work'], ['/#talent', 'Talent'], ['/#impact', 'Impact'], ['/#partners', 'Partners'], ['/events', 'Events']];
 const MENU = [['/#about', 'Who we are'], ['/#services', 'What we do'], ['/#work', 'Selected work'], ['/#talent', 'Talent'], ['/#impact', 'Impact'], ['/#partners', 'Partners'], ['/events', 'Events'], ['/#contact', 'Get in touch']];
 const FOOT = [['/#about', 'Who we are'], ['/#services', 'What we do'], ['/#work', 'Selected work'], ['/#talent', 'Talent'], ['/#partners', 'Partners'], ['/events', 'Events'], ['/#contact', 'Get in touch']];
 const current = (href) => (href === '/events' ? ' class="is-current" aria-current="page"' : '');
@@ -211,7 +211,7 @@ const eventPage = (ev) => {
   const ctaAttrs = cta.external ? ' target="_blank" rel="noopener"' : '';
   // Poster text for the hero. Falls back to the event's name fields.
   const poster = ev.poster || { overline: ev.kicker, title: ev.headline };
-  // 'cover' = a wide artwork with the title already in it; the default is a portrait photo with the title over it.
+  // 'cover' = a wide artwork (which may carry its own lettering); the default is a portrait photo.
   const cover = ev.heroStyle === 'cover' && ev.image;
 
   const stops = ev.stops.map((s) => {
@@ -236,7 +236,7 @@ const eventPage = (ev) => {
   <main id="main">
 
     <!-- Poster-style hero: face large and centred, poster text, then the buttons -->
-    <section class="ph${ev.image ? '' : ' ph--empty'}${poster.kicker ? ' ph--kicker' : ''}${cover ? ' ph--cover' : ''}" aria-labelledby="event-title" style="--focus-x:${esc(ev.imageFocusX || '50%')};--chars:${Math.max(poster.title.length, 6)}${cover && ev.imageRatio ? `;--ratio:${Number(ev.imageRatio)}` : ''}${ev.accent ? `;--amber:${esc(ev.accent)}` : ''}${ev.accentText ? `;--band-text:${esc(ev.accentText)}` : ''}${ev.imageTop != null ? `;--top-d:${Number(ev.imageTop)}` : ''}${ev.imageTopMobile != null ? `;--top-m:${Number(ev.imageTopMobile)}` : ''}${ev.imageZoom != null ? `;--zoom:${Number(ev.imageZoom)}` : ''}">
+    <section class="ph${ev.image ? '' : ' ph--empty'}${poster.kicker ? ' ph--kicker' : ''}${cover ? ' ph--cover' : ''}" aria-labelledby="event-title" style="--focus-x:${esc(ev.imageFocusX || '50%')};--chars:${Math.max(poster.title.length, 6)};--band-chars:${Math.max((poster.band || '').length, 18)}${cover && ev.imageRatio ? `;--ratio:${Number(ev.imageRatio)}` : ''}${ev.accent ? `;--amber:${esc(ev.accent)}` : ''}${ev.accentText ? `;--band-text:${esc(ev.accentText)}` : ''}${ev.imageTop != null ? `;--top-d:${Number(ev.imageTop)}` : ''}${ev.imageTopMobile != null ? `;--top-m:${Number(ev.imageTopMobile)}` : ''}${ev.imageZoom != null ? `;--zoom:${Number(ev.imageZoom)}` : ''}">
 ${ev.image ? `      <div class="ph__backdrop" aria-hidden="true"><img src="${esc(ev.imageSmall || ev.image)}" alt=""></div>
       <div class="ph__photo"><img src="${esc(ev.image)}"${ev.imageSmall ? (cover
         ? ` srcset="${esc(ev.imageSmall)} 1200w, ${esc(ev.image)} 2000w" sizes="(min-width: 700px) 100vw, 200vw"`
@@ -245,7 +245,7 @@ ${ev.image ? `      <div class="ph__backdrop" aria-hidden="true"><img src="${esc
       <span class="ph__ring ph__ring--b" aria-hidden="true"></span>
 ` : ''}      <div class="wrap ph__content">
         <h1 class="ph__h1" id="event-title">
-          ${poster.kicker ? `<span class="ph__kicker">${esc(poster.kicker)}</span>` : ''}
+          ${cover ? `<span class="ph__sr">${esc(ev.name)}. </span>` : ''}${poster.kicker ? `<span class="ph__kicker">${esc(poster.kicker)}</span>` : ''}
           ${poster.overline ? `<span class="ph__overline">${esc(poster.overline)}</span>` : ''}
           <span class="ph__title">${esc(poster.title)}</span>
           ${poster.band ? `<span class="ph__band"><span>${esc(poster.band)}</span></span>` : ''}
