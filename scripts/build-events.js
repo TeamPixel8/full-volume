@@ -20,7 +20,7 @@ const outDir = path.join(root, 'events');
 const SITE = 'https://www.fullvolumelive.com';
 const FORM_KEY = 'ceda5191-7426-4e77-84bf-3ce47eda93f3'; // Web3Forms, public by design
 const FALLBACK_EMAIL = 'info@fullvolumelive.com';
-const ASSET_V = { css: 19, js: 11 };
+const ASSET_V = { css: 20, js: 11 };
 
 const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

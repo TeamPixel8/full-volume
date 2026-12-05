@@ -1661,9 +1661,11 @@ button { cursor: pointer; }
 
 /* Listing page cards */
 .ev-list { background: var(--ink); color: var(--on-ink); padding-bottom: var(--section); }
-.ev-cards { display: grid; gap: 1.25rem; }
+.ev-cards { display: grid; grid-auto-rows: 1fr; gap: 1.25rem; } /* every card the same height */
+.ev-cards > li { display: grid; }
 .ev-card {
   display: grid;
+  grid-template-rows: auto 1fr;
   overflow: hidden;
   background: var(--ink-2);
   border: 1px solid rgba(244, 239, 232, 0.08);
@@ -1672,7 +1674,8 @@ button { cursor: pointer; }
 }
 .ev-card:hover { border-color: rgba(205, 147, 106, 0.6); }
 .ev-card__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--ink-3); }
-.ev-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+/* The image fills a fixed-shape box, so every card is the same size whatever the artwork's shape. */
+.ev-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
 .ev-card:hover .ev-card__media img { transform: scale(1.04); }
 .ev-card__media.is-empty span { font-size: clamp(3.5rem, 15vw, 8rem); }
 .ev-card__body { display: grid; gap: 1rem; justify-items: start; align-content: center; padding: clamp(1.5rem, 4vw, 3.25rem); }
@@ -1699,8 +1702,8 @@ button { cursor: pointer; }
 .ev-card .btn { margin-top: 0.5rem; }
 .ev-card:hover .btn svg { transform: translate(2px, -2px); }
 @media (min-width: 860px) {
-  .ev-card { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
-  .ev-card__media { aspect-ratio: auto; min-height: 26rem; }
+  .ev-card { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto; }
+  .ev-card__media { aspect-ratio: 4 / 5; }
 }
 
 /* ---------- Reveal on scroll ---------- */
