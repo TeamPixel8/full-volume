@@ -20,7 +20,7 @@ const outDir = path.join(root, 'events');
 const SITE = 'https://www.fullvolumelive.com';
 const FORM_KEY = 'ceda5191-7426-4e77-84bf-3ce47eda93f3'; // Web3Forms, public by design
 const FALLBACK_EMAIL = 'info@fullvolumelive.com';
-const ASSET_V = { css: 17, js: 11 };
+const ASSET_V = { css: 18, js: 11 };
 
 const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -126,7 +126,7 @@ ${FOOT.map(([href, label]) => `        <a href="${href}">${esc(label)}</a>`).joi
 
 // Photo if the event has one, otherwise a type panel so the layout still holds.
 const media = (ev, cls) => (ev.image
-  ? `<div class="${cls}"><img src="${esc(ev.image)}" alt="${esc(ev.imageAlt || ev.headline)}" style="object-position:${esc(ev.imagePosition || 'center 20%')}"></div>`
+  ? `<div class="${cls}"><img src="${esc(ev.cardImage || ev.image)}" alt="${esc(ev.imageAlt || ev.headline)}" style="object-position:${esc(ev.imagePosition || 'center 20%')}"></div>`
   : `<div class="${cls} is-empty" role="img" aria-label="${esc(ev.name)}"><span>${esc(ev.headline)}</span></div>`);
 
 // The event page's one form. Its wording and optional fields come from the event's data file.
@@ -211,6 +211,8 @@ const eventPage = (ev) => {
   const ctaAttrs = cta.external ? ' target="_blank" rel="noopener"' : '';
   // Poster text for the hero. Falls back to the event's name fields.
   const poster = ev.poster || { overline: ev.kicker, title: ev.headline };
+  // 'cover' = a wide artwork with the title already in it; the default is a portrait photo with the title over it.
+  const cover = ev.heroStyle === 'cover' && ev.image;
 
   const stops = ev.stops.map((s) => {
     const p = parts(s.date);
@@ -234,9 +236,11 @@ const eventPage = (ev) => {
   <main id="main">
 
     <!-- Poster-style hero: face large and centred, poster text, then the buttons -->
-    <section class="ph${ev.image ? '' : ' ph--empty'}${poster.kicker ? ' ph--kicker' : ''}" aria-labelledby="event-title" style="--focus-x:${esc(ev.imageFocusX || '50%')};--chars:${Math.max(poster.title.length, 6)}${ev.imageTop != null ? `;--top-d:${Number(ev.imageTop)}` : ''}${ev.imageTopMobile != null ? `;--top-m:${Number(ev.imageTopMobile)}` : ''}${ev.imageZoom != null ? `;--zoom:${Number(ev.imageZoom)}` : ''}">
+    <section class="ph${ev.image ? '' : ' ph--empty'}${poster.kicker ? ' ph--kicker' : ''}${cover ? ' ph--cover' : ''}" aria-labelledby="event-title" style="--focus-x:${esc(ev.imageFocusX || '50%')};--chars:${Math.max(poster.title.length, 6)}${cover && ev.imageRatio ? `;--ratio:${Number(ev.imageRatio)}` : ''}${ev.accent ? `;--amber:${esc(ev.accent)}` : ''}${ev.accentText ? `;--band-text:${esc(ev.accentText)}` : ''}${ev.imageTop != null ? `;--top-d:${Number(ev.imageTop)}` : ''}${ev.imageTopMobile != null ? `;--top-m:${Number(ev.imageTopMobile)}` : ''}${ev.imageZoom != null ? `;--zoom:${Number(ev.imageZoom)}` : ''}">
 ${ev.image ? `      <div class="ph__backdrop" aria-hidden="true"><img src="${esc(ev.imageSmall || ev.image)}" alt=""></div>
-      <div class="ph__photo"><img src="${esc(ev.image)}"${ev.imageSmall ? ` srcset="${esc(ev.imageSmall)} 960w, ${esc(ev.image)} 1440w" sizes="(min-width: 700px) 1200px, 200vw"` : ''} alt="${esc(ev.imageAlt || ev.headline)}" fetchpriority="high"></div>
+      <div class="ph__photo"><img src="${esc(ev.image)}"${ev.imageSmall ? (cover
+        ? ` srcset="${esc(ev.imageSmall)} 1200w, ${esc(ev.image)} 2000w" sizes="(min-width: 700px) 100vw, 200vw"`
+        : ` srcset="${esc(ev.imageSmall)} 960w, ${esc(ev.image)} 1440w" sizes="(min-width: 700px) 1200px, 200vw"`) : ''} alt="${esc(ev.imageAlt || ev.headline)}" fetchpriority="high"></div>
       <span class="ph__ring ph__ring--a" aria-hidden="true"></span>
       <span class="ph__ring ph__ring--b" aria-hidden="true"></span>
 ` : ''}      <div class="wrap ph__content">
@@ -249,7 +253,6 @@ ${ev.image ? `      <div class="ph__backdrop" aria-hidden="true"><img src="${esc
         ${poster.strap ? `<p class="ph__strap"><span>${esc(poster.strap)}</span></p>` : ''}
 ${(ev.partners || []).length ? `        <div class="ph__logos${ev.partners.length + (ev.showFullVolumeLogo ? 1 : 0) > 2 ? ' ph__logos--many' : ''}">
           <span class="ph__logos-label">${esc(ev.partnersLabel || 'Presented by')}</span>
-          <i class="ph__logos-rule" aria-hidden="true"></i>
 ${ev.partners.map((pt) => `          <img src="${esc(pt.logo)}" alt="${esc(pt.name)}"${pt.scale ? ` style="--s:${Number(pt.scale)}"` : ''}>`).join('\n          <i aria-hidden="true"></i>\n')}${ev.showFullVolumeLogo ? `
           <i aria-hidden="true"></i>
           <svg class="logo__img" viewBox="0 0 582 300" role="img" aria-label="Full Volume"><use href="#i-logo"/></svg>` : ''}
@@ -303,9 +306,7 @@ ${ev.bio.paragraphs.map((p, i) => `          <p class="${i === 0 ? 'lede' : 'bod
         <ol class="stops${many ? ' stops--wide' : ''}">
 ${stops}
         </ol>
-${(ev.notes || []).length ? `        <ul class="ev-notes" data-reveal>
-${ev.notes.map((n) => `          <li>${esc(n)}</li>`).join('\n')}
-        </ul>
+${(ev.notes || []).length ? `        <p class="ev-notes" data-reveal>${esc(ev.notes.join(' '))}</p>
 ` : ''}      </div>
     </section>
 

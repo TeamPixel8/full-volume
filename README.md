@@ -66,10 +66,13 @@ That writes `events/index.html` (the listing at `/events`) and `events/<slug>.ht
 | `tickets.url` | Set to the ticket page to make the main Buy tickets buttons go there. While `null`, they scroll to the form |
 | `stops[].ticketUrl` | Per-city ticket link. While `null`, that city's button scrolls to the form with the city filled in |
 | `stops[].venue` | Shown beside the date once set |
+| `heroStyle` | Leave unset for a portrait photo with the title drawn over it. Set to `cover` for a wide artwork that already contains the title; give `imageRatio` (height ÷ width) and the title is not drawn a second time |
+| `accent`, `accentText` | Colour of the hero band and of the text on it |
+| `cardImage` | Image for the listing card when the hero image would not crop well |
 | `imageTop`, `imageTopMobile`, `imageZoom` | Fine-tune the hero photo: how far down it starts (as a fraction of its width) and how large it is |
 | `bio` | Optional "about the talent" section with a photo: `eyebrow`, `heading`, `paragraphs`, `image` |
 | `stops[].dateText`, `time`, `address` | Optional wording for the date, a show time, and a street address shown under the venue |
-| `notes` | Optional short notes listed under the dates (ticket terms, seating) |
+| `notes` | Optional sentences shown as one paragraph of small print under the dates (ticket terms, seating) |
 | `form` | Set to `null` for an event with no form |
 | `draft` | `true` keeps the page out of search engines and the sitemap |
 

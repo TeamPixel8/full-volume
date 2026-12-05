@@ -1382,6 +1382,7 @@ button { cursor: pointer; }
   margin: clamp(0.75rem, 2vw, 1.1rem) calc(50% - 50vw) 0;
   padding: 0.5em 1rem;
   background: var(--amber);
+  color: var(--band-text, inherit);
   font-family: var(--body);
   font-weight: 900;
   font-size: clamp(1.05rem, 5.2vw, 2.5rem);
@@ -1426,13 +1427,11 @@ button { cursor: pointer; }
 @media (max-width: 899px) {
   .ph__logos--many { flex-wrap: wrap; row-gap: 0.9rem; }
   .ph__logos--many .ph__logos-label { flex-basis: 100%; }
-  .ph__logos--many .ph__logos-rule { display: none; }
 }
 /* On phones the label sits on its own line above the logos. */
 @media (max-width: 599px) {
   .ph__logos { flex-wrap: wrap; row-gap: 0.9rem; }
   .ph__logos-label { flex-basis: 100%; }
-  .ph__logos-rule { display: none; }
   /* Three or more logos: shrink them so the row still fits a phone. */
   .ph__logos--many { column-gap: 2.6vw; }
   .ph__logos--many img { height: calc(12vw * var(--s, 1)); }
@@ -1458,6 +1457,49 @@ button { cursor: pointer; }
   .ph__ring--a { left: calc(50% + var(--img-w) * 0.34); }
   .ph__ring--b { right: calc(50% + var(--img-w) * 0.36); }
 }
+/* Cover hero: a wide artwork that already contains the title. The title stays in the
+   page for search engines and screen readers but is not drawn a second time. */
+.ph--cover {
+  --ratio: 0.65;
+  --img-top: calc(var(--header-h) - 0.5rem);
+  --img-h: calc(var(--img-w) * var(--ratio));
+  --text-h: 3.6rem;
+  --text-top: min(calc(var(--img-top) + var(--img-h) * 0.86), calc(100svh - var(--text-h) - 5.75rem));
+}
+.ph--cover .ph__overline,
+.ph--cover .ph__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ph--cover .ph__band { margin-top: 0; }
+.ph--cover .ph__ring { display: none; }
+.ph--cover .ph__photo img {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 4%);
+  mask-image: linear-gradient(to bottom, transparent, #000 4%);
+}
+.ph--cover::before {
+  background: linear-gradient(to bottom, rgba(20, 20, 20, 0.6) 0%, rgba(20, 20, 20, 0) 12%);
+}
+@media (min-width: 700px) {
+  .ph--cover {
+    --img-w: min(100vw, 150svh);
+    --img-top: calc(var(--header-h) - 1.25rem);
+    --text-h: 5.1rem;
+    --text-top: min(calc(var(--img-top) + var(--img-h) * 0.86), calc(100svh - var(--text-h) - 1.75rem));
+    --photo-h: calc(var(--text-top) + var(--text-h));
+  }
+  .ph--cover .ph__photo img {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 4%), linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, transparent, #000 4%), linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+    mask-composite: intersect;
+  }
+}
+
 /* No photo yet: keep the poster text on plain black. */
 .ph--empty .ph__content { padding-top: calc(var(--header-h) + clamp(3.5rem, 12vh, 7rem)); }
 .ph--empty::before { display: none; }
@@ -1543,17 +1585,13 @@ button { cursor: pointer; }
 .stop__venue b { display: block; color: var(--on-ink); font-weight: 600; }
 .section--cream .stop__venue b { color: var(--ink); }
 .ev-notes {
-  display: grid;
-  gap: 0.6rem;
   max-width: 44rem;
   margin-top: clamp(1.5rem, 3vw, 2.25rem);
-  font-size: 0.875rem;
-  line-height: 1.55;
+  font-size: 0.8125rem;
+  line-height: 1.6;
   color: var(--on-ink-soft);
 }
 .section--cream .ev-notes { color: var(--on-cream-soft); }
-.ev-notes li { position: relative; padding-left: 1.1rem; }
-.ev-notes li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 5px; height: 5px; background: var(--tan); }
 
 .ev-bio { display: grid; gap: clamp(2rem, 5vw, 5rem); }
 .ev-bio__media { overflow: hidden; border-radius: var(--radius); background: var(--ink); }

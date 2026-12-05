@@ -8,12 +8,14 @@
   "eyebrow": "Friday, December 25, 2026 · Toronto",
   "dateLabel": "Friday, December 25, 2026 · 8:30 p.m. (EST)",
   "locationLabel": "John W. Bassett Theatre, Toronto",
-  "image": "/assets/img/events/mo-amer-1440.webp",
-  "imageSmall": "/assets/img/events/mo-amer-960.webp",
-  "imageFocusX": "53%",
-  "imageTop": 0.05,
-  "imageTopMobile": 0.07,
-  "imageZoom": 0.85,
+  "heroStyle": "cover",
+  "image": "/assets/img/events/mo-amer-cover-2000.webp",
+  "imageSmall": "/assets/img/events/mo-amer-cover-1200.webp",
+  "imageRatio": 0.65,
+  "imageFocusX": "50%",
+  "accent": "#fc500c",
+  "accentText": "#141414",
+  "cardImage": "/assets/img/events/mo-amer-1440.webp",
   "imageAlt": "Mo Amer",
   "imagePosition": "center 12%",
   "shareImage": "/assets/img/events/mo-amer-og.jpg",
@@ -49,8 +51,8 @@
     "paragraphs": [
       "Mo Amer is a Palestinian-American stand-up comedian, actor, and writer who turns stories about family, identity, and growing up between cultures into sharp, personal comedy. He co-created and stars in Netflix’s Mo, a semi-autobiographical series inspired by his life as a Palestinian refugee growing up in Houston, Texas. He also appeared in Hulu’s Ramy and brought his signature storytelling to the Netflix stand-up specials The Vagabond and Mohammed in Texas."
     ],
-    "image": "/assets/img/events/mo-amer-portrait.webp",
-    "imageAlt": "Mo Amer sitting on a leather sofa"
+    "image": "/assets/img/events/mo-amer-960.webp",
+    "imageAlt": "Mo Amer"
   },
   "datesHeading": "Date and venue",
   "stops": [
