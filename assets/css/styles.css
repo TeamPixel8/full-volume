@@ -1439,6 +1439,16 @@ button { cursor: pointer; }
   .ph__logos--many i { height: 9vw; }
   .ph__logos--many .logo__img { height: 9.5vw; }
 }
+/* A secondary credit under the main logo row, e.g. "Marketing partner". */
+.ph__credit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: clamp(1.1rem, 2.2vw, 1.5rem);
+}
+.ph__credit .ph__logos-label { font-size: 0.6875rem; letter-spacing: 0.24em; color: var(--on-ink-soft); }
+.ph__credit img { height: clamp(1.25rem, 3.4vw, 1.6rem); width: auto; }
 .ph__actions { display: grid; gap: 0.75rem; width: 100%; margin-top: clamp(1.5rem, 3vw, 1.9rem); }
 @media (min-width: 560px) {
   .ph__actions { display: flex; justify-content: center; width: auto; }

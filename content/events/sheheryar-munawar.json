@@ -1,11 +1,11 @@
 {
   "slug": "sheheryar-munawar",
   "draft": false,
-  "name": "AMAX Dar-e-Nijaat Tour with Sheheryar Munawar",
+  "name": "Amax presents Dar-e-Nijaat Tour with Sheheryar Munawar",
   "kicker": null,
   "headline": "Sheheryar Munawar",
   "tagline": "A live conversation with Sheheryar Munawar.",
-  "eyebrow": "AMAX Dar-e-Nijaat Tour · January 2027",
+  "eyebrow": "Amax presents Dar-e-Nijaat Tour · January 2027",
   "dateLabel": "22 to 31 January 2027",
   "locationLabel": "7 cities across the USA and Canada",
   "image": "/assets/img/events/sheheryar-munawar-1440.webp",
@@ -17,7 +17,7 @@
   "poster": {
     "overline": "Sheheryar Munawar",
     "title": "Abu Bakar",
-    "band": "AMAX Dar-e-Nijaat Tour",
+    "band": "Amax presents Dar-e-Nijaat Tour",
     "strap": "Coming to a city near you"
   },
   "partnersLabel": "Brought to you by",
@@ -33,6 +33,13 @@
     }
   ],
   "showFullVolumeLogo": true,
+  "credits": [
+    {
+      "label": "Marketing partner",
+      "name": "Pixel8",
+      "logo": "/assets/img/events/pixel8.png"
+    }
+  ],
   "tickets": {
     "label": "Buy tickets",
     "url": null,
@@ -106,5 +113,5 @@
     "sponsorLink": "Want to sponsor the tour? Contact us",
     "sheetUrl": "https://script.google.com/macros/s/AKfycbwJ7EHfVEaHExPBTUCg2PVRk1ugE5TVU_i4h1pHYhQupx5D0tspiZUJ4wsHtWdphll-gA/exec"
   },
-  "description": "AMAX Dar-e-Nijaat Tour with Sheheryar Munawar: a live conversation in seven cities across the United States and Canada, 22 to 31 January 2027."
+  "description": "Amax presents Dar-e-Nijaat Tour with Sheheryar Munawar: a live conversation in seven cities across the United States and Canada, 22 to 31 January 2027."
 }
