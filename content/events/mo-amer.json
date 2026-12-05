@@ -29,9 +29,9 @@
   "imageFocusX": "50%",
   "accent": "#fc500c",
   "accentText": "#141414",
-  "cardImage": "/assets/img/events/mo-amer-1440.webp",
+  "cardImage": "/assets/img/events/mo-amer-cover-2000.webp",
   "imageAlt": "Mo Amer",
-  "imagePosition": "center 12%",
+  "imagePosition": "center",
   "shareImage": "/assets/img/events/mo-amer-og.jpg",
   "poster": {
     "overline": "December 25 · Toronto",
