@@ -1392,6 +1392,9 @@ button { cursor: pointer; }
   letter-spacing: 0.01em;
   text-transform: uppercase;
 }
+/* Lower block of the hero: strapline, logo rows, buttons. One spacing step
+   (--ph-gap) separates the groups so every event page breathes the same way. */
+.ph__content { --ph-gap: clamp(2.25rem, 4.6vw, 3.25rem); --ph-label-gap: clamp(1.1rem, 2.2vw, 1.5rem); }
 .ph__strap {
   display: flex;
   align-items: center;
@@ -1399,7 +1402,7 @@ button { cursor: pointer; }
   gap: clamp(0.75rem, 2vw, 1.5rem);
   width: 100%;
   max-width: 46rem;
-  margin-top: clamp(1.25rem, 2.4vw, 1.6rem);
+  margin-top: var(--ph-gap);
   font-size: clamp(0.6875rem, 1.7vw, 0.9375rem);
   font-weight: 700;
   letter-spacing: 0.28em;
@@ -1407,50 +1410,39 @@ button { cursor: pointer; }
 }
 .ph__strap::before,
 .ph__strap::after { content: ""; flex: 1; height: 1px; background: rgba(197, 154, 112, 0.7); }
-.ph__logos {
+/* Logo rows: the label always sits on its own line above its logos. */
+.ph__logos,
+.ph__credit {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: clamp(1rem, 3vw, 1.75rem);
-  margin-top: clamp(1.25rem, 2.4vw, 1.6rem);
+  column-gap: clamp(1rem, 3vw, 1.75rem);
+  row-gap: var(--ph-label-gap);
+  margin-top: var(--ph-gap);
 }
 .ph__logos-label {
+  flex-basis: 100%;
   font-size: clamp(0.6875rem, 1.6vw, 0.875rem);
   font-weight: 700;
   letter-spacing: 0.28em;
+  text-indent: 0.28em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 .ph__logos img { height: calc(clamp(4rem, 10vw, 5.5rem) * var(--s, 1)); width: auto; }
 .ph__logos i { width: 1px; height: clamp(3.5rem, 8vw, 4.75rem); background: rgba(239, 234, 224, 0.6); }
 .ph__logos .logo__img { height: clamp(3.25rem, 8vw, 4.5rem); }
-.ph__logos-label { white-space: nowrap; }
-/* Three or more logos: the label moves above the row before things get tight. */
-@media (max-width: 899px) {
-  .ph__logos--many { flex-wrap: wrap; row-gap: 0.9rem; }
-  .ph__logos--many .ph__logos-label { flex-basis: 100%; }
-}
-/* On phones the label sits on its own line above the logos. */
+/* A secondary credit under the main logo row, e.g. "Marketing partner". */
+.ph__credit img { height: clamp(1.6rem, 4.2vw, 2.1rem); width: auto; }
 @media (max-width: 599px) {
-  .ph__logos { flex-wrap: wrap; row-gap: 0.9rem; }
-  .ph__logos-label { flex-basis: 100%; }
   /* Three or more logos: shrink them so the row still fits a phone. */
   .ph__logos--many { column-gap: 2.6vw; }
   .ph__logos--many img { height: calc(12vw * var(--s, 1)); }
   .ph__logos--many i { height: 9vw; }
   .ph__logos--many .logo__img { height: 9.5vw; }
 }
-/* A secondary credit under the main logo row, e.g. "Marketing partner". */
-.ph__credit {
-  display: flex;
-  flex-direction: column; /* label above the logo */
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  margin-top: clamp(1.1rem, 2.2vw, 1.5rem);
-}
-.ph__credit .ph__logos-label { font-size: 0.6875rem; letter-spacing: 0.24em; color: var(--on-ink-soft); }
-.ph__credit img { height: clamp(1.25rem, 3.4vw, 1.6rem); width: auto; }
-.ph__actions { display: grid; gap: 0.75rem; width: 100%; margin-top: clamp(1.5rem, 3vw, 1.9rem); }
+.ph__actions { display: grid; gap: 0.75rem; width: 100%; margin-top: var(--ph-gap); }
 @media (min-width: 560px) {
   .ph__actions { display: flex; justify-content: center; width: auto; }
 }
