@@ -20,7 +20,7 @@ const outDir = path.join(root, 'events');
 const SITE = 'https://www.fullvolumelive.com';
 const FORM_KEY = 'ceda5191-7426-4e77-84bf-3ce47eda93f3'; // Web3Forms, public by design
 const FALLBACK_EMAIL = 'info@fullvolumelive.com';
-const ASSET_V = { css: 16, js: 11 };
+const ASSET_V = { css: 17, js: 11 };
 
 const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -129,96 +129,8 @@ const media = (ev, cls) => (ev.image
   ? `<div class="${cls}"><img src="${esc(ev.image)}" alt="${esc(ev.imageAlt || ev.headline)}" style="object-position:${esc(ev.imagePosition || 'center 20%')}"></div>`
   : `<div class="${cls} is-empty" role="img" aria-label="${esc(ev.name)}"><span>${esc(ev.headline)}</span></div>`);
 
-const eventPage = (ev) => {
-  const many = ev.stops.length > 1;
-  const cta = ev.tickets.url
-    ? { href: ev.tickets.url, label: ev.tickets.label, external: true }
-    : { href: `#${ev.form.id || 'enquire'}`, label: ev.tickets.label };
-  const ctaAttrs = cta.external ? ' target="_blank" rel="noopener"' : '';
-  // Poster text for the hero. Falls back to the event's name fields.
-  const poster = ev.poster || { overline: ev.kicker, title: ev.headline };
-
-  const stops = ev.stops.map((s) => {
-    const p = parts(s.date);
-    const action = s.ticketUrl
-      ? `<a class="stop__cta" href="${esc(s.ticketUrl)}" target="_blank" rel="noopener">${esc(ev.tickets.label)} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>`
-      : (ev.form.cityLabel
-        ? `<a class="stop__cta" href="#${esc(ev.form.id || 'enquire')}" data-city="${esc(s.city)}">${esc(ev.tickets.label)} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>`
-        : `<span class="stop__soon">${esc(ev.tickets.soonLabel || 'Tickets soon')}</span>`);
-    return `          <li class="stop" data-reveal>
-            <time class="stop__date" datetime="${s.date}"><span>${p.day.slice(0, 3)}</span><b>${p.date}</b><span>${p.month.slice(0, 3)}</span></time>
-            <div class="stop__body">
-              <h3>${esc(s.city)}</h3>
-              <p>${p.day}, ${p.date} ${p.month} ${p.year}${s.venue ? ` · ${esc(s.venue)}` : ''}</p>
-            </div>
-            ${action}
-          </li>`;
-  }).join('\n');
-
-  return `${head({ title: `${ev.name} | Full Volume Events`, description: ev.description, url: `/events/${ev.slug}`, image: ev.shareImage || ev.image, draft: ev.draft })}${header({ cta })}
-  <main id="main">
-
-    <!-- Poster-style hero: face large and centred, poster text, then the buttons -->
-    <section class="ph${ev.image ? '' : ' ph--empty'}${poster.kicker ? ' ph--kicker' : ''}" aria-labelledby="event-title" style="--focus-x:${esc(ev.imageFocusX || '50%')};--chars:${Math.max(poster.title.length, 6)}">
-${ev.image ? `      <div class="ph__backdrop" aria-hidden="true"><img src="${esc(ev.imageSmall || ev.image)}" alt=""></div>
-      <div class="ph__photo"><img src="${esc(ev.image)}"${ev.imageSmall ? ` srcset="${esc(ev.imageSmall)} 960w, ${esc(ev.image)} 1440w" sizes="(min-width: 700px) 1200px, 200vw"` : ''} alt="${esc(ev.imageAlt || ev.headline)}" fetchpriority="high"></div>
-      <span class="ph__ring ph__ring--a" aria-hidden="true"></span>
-      <span class="ph__ring ph__ring--b" aria-hidden="true"></span>
-` : ''}      <div class="wrap ph__content">
-        <h1 class="ph__h1" id="event-title">
-          ${poster.kicker ? `<span class="ph__kicker">${esc(poster.kicker)}</span>` : ''}
-          ${poster.overline ? `<span class="ph__overline">${esc(poster.overline)}</span>` : ''}
-          <span class="ph__title">${esc(poster.title)}</span>
-          ${poster.band ? `<span class="ph__band"><span>${esc(poster.band)}</span></span>` : ''}
-        </h1>
-        ${poster.strap ? `<p class="ph__strap"><span>${esc(poster.strap)}</span></p>` : ''}
-${(ev.partners || []).length ? `        <div class="ph__logos">
-          <span class="ph__logos-label">${esc(ev.partnersLabel || 'Presented by')}</span>
-          <i class="ph__logos-rule" aria-hidden="true"></i>
-${ev.partners.map((pt) => `          <img src="${esc(pt.logo)}" alt="${esc(pt.name)}">`).join('\n          <i aria-hidden="true"></i>\n')}${ev.showFullVolumeLogo ? `
-          <i aria-hidden="true"></i>
-          <svg class="logo__img" viewBox="0 0 582 300" role="img" aria-label="Full Volume"><use href="#i-logo"/></svg>` : ''}
-        </div>` : ''}
-        <div class="ph__actions">
-          <a class="btn btn--tan btn--lg" href="${cta.href}"${ctaAttrs}>${esc(cta.label)} <svg aria-hidden="true"><use href="#i-up"/></svg></a>
-          <a class="btn btn--ghost btn--lg" href="#dates">${many ? 'See tour dates' : 'Date and venue'}</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- About the event: carries the rest of the details -->
-    <section class="section section--black ev-about-wrap" id="about" aria-labelledby="about-title">
-      <div class="wrap ev-about">
-        <div>
-          <p class="eyebrow eyebrow--tan" data-reveal>${esc(ev.name)}</p>
-          <h2 class="h2" id="about-title" data-reveal>${esc(ev.about.heading)}</h2>
-          <p class="ev-about__tagline" data-reveal>${esc(ev.tagline)}</p>
-        </div>
-        <div class="ev-about__copy">
-          <dl class="ev-facts" data-reveal>
-            <div><dt>When</dt><dd>${esc(ev.dateLabel)}</dd></div>
-            <div><dt>Where</dt><dd>${esc(ev.locationLabel)}</dd></div>
-            <div><dt>Tickets</dt><dd>${esc(ev.tickets.status)}</dd></div>
-          </dl>
-${ev.about.paragraphs.map((p, i) => `          <p class="${i === 0 ? 'lede' : 'body'}" data-reveal>${esc(p)}</p>`).join('\n')}
-        </div>
-      </div>
-    </section>
-
-    <!-- Dates -->
-    <section class="section section--cream" id="dates" aria-labelledby="dates-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow" data-reveal>${esc(ev.dateLabel)}</p>
-          <h2 class="h2" id="dates-title" data-reveal>${esc(ev.datesHeading || (many ? 'Tour dates' : 'Date and venue'))}</h2>
-        </header>
-        <ol class="stops${many ? ' stops--wide' : ''}">
-${stops}
-        </ol>
-      </div>
-    </section>
-
-    <!-- The page's one form. Its wording and optional fields come from the event's data file. -->
+// The event page's one form. Its wording and optional fields come from the event's data file.
+const formSection = (ev, many) => `    <!-- The page's one form. Its wording and optional fields come from the event's data file. -->
     <section class="section section--tan contact" id="${esc(ev.form.id || 'enquire')}" aria-labelledby="form-title">
       <div class="wrap contact__grid">
         <div class="contact__copy">
@@ -289,7 +201,115 @@ ${ev.form.note ? `          <p class="form__note field--full">${esc(ev.form.note
         </form>
       </div>
     </section>
-  </main>
+`;
+
+const eventPage = (ev) => {
+  const many = ev.stops.length > 1;
+  const cta = ev.tickets.url
+    ? { href: ev.tickets.url, label: ev.tickets.label, external: true }
+    : { href: ev.form ? `#${ev.form.id || 'enquire'}` : '#dates', label: ev.tickets.label };
+  const ctaAttrs = cta.external ? ' target="_blank" rel="noopener"' : '';
+  // Poster text for the hero. Falls back to the event's name fields.
+  const poster = ev.poster || { overline: ev.kicker, title: ev.headline };
+
+  const stops = ev.stops.map((s) => {
+    const p = parts(s.date);
+    const action = s.ticketUrl
+      ? `<a class="stop__cta" href="${esc(s.ticketUrl)}" target="_blank" rel="noopener">${esc(ev.tickets.label)} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>`
+      : (ev.form && ev.form.cityLabel
+        ? `<a class="stop__cta" href="#${esc(ev.form.id || 'enquire')}" data-city="${esc(s.city)}">${esc(ev.tickets.label)} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>`
+        : `<span class="stop__soon">${esc(ev.tickets.soonLabel || 'Tickets soon')}</span>`);
+    return `          <li class="stop" data-reveal>
+            <time class="stop__date" datetime="${s.date}"><span>${p.day.slice(0, 3)}</span><b>${p.date}</b><span>${p.month.slice(0, 3)}</span></time>
+            <div class="stop__body">
+              <h3>${esc(s.city)}</h3>
+              <p>${esc(s.dateText || `${p.day}, ${p.date} ${p.month} ${p.year}`)}${s.time ? ` · ${esc(s.time)}` : ''}${s.venue && !s.address ? ` · ${esc(s.venue)}` : ''}</p>${s.address ? `
+              <p class="stop__venue"><b>${esc(s.venue || '')}</b>${esc(s.address)}</p>` : ''}
+            </div>
+            ${action}
+          </li>`;
+  }).join('\n');
+
+  return `${head({ title: `${ev.name} | Full Volume Events`, description: ev.description, url: `/events/${ev.slug}`, image: ev.shareImage || ev.image, draft: ev.draft })}${header({ cta })}
+  <main id="main">
+
+    <!-- Poster-style hero: face large and centred, poster text, then the buttons -->
+    <section class="ph${ev.image ? '' : ' ph--empty'}${poster.kicker ? ' ph--kicker' : ''}" aria-labelledby="event-title" style="--focus-x:${esc(ev.imageFocusX || '50%')};--chars:${Math.max(poster.title.length, 6)}${ev.imageTop != null ? `;--top-d:${Number(ev.imageTop)}` : ''}${ev.imageTopMobile != null ? `;--top-m:${Number(ev.imageTopMobile)}` : ''}${ev.imageZoom != null ? `;--zoom:${Number(ev.imageZoom)}` : ''}">
+${ev.image ? `      <div class="ph__backdrop" aria-hidden="true"><img src="${esc(ev.imageSmall || ev.image)}" alt=""></div>
+      <div class="ph__photo"><img src="${esc(ev.image)}"${ev.imageSmall ? ` srcset="${esc(ev.imageSmall)} 960w, ${esc(ev.image)} 1440w" sizes="(min-width: 700px) 1200px, 200vw"` : ''} alt="${esc(ev.imageAlt || ev.headline)}" fetchpriority="high"></div>
+      <span class="ph__ring ph__ring--a" aria-hidden="true"></span>
+      <span class="ph__ring ph__ring--b" aria-hidden="true"></span>
+` : ''}      <div class="wrap ph__content">
+        <h1 class="ph__h1" id="event-title">
+          ${poster.kicker ? `<span class="ph__kicker">${esc(poster.kicker)}</span>` : ''}
+          ${poster.overline ? `<span class="ph__overline">${esc(poster.overline)}</span>` : ''}
+          <span class="ph__title">${esc(poster.title)}</span>
+          ${poster.band ? `<span class="ph__band"><span>${esc(poster.band)}</span></span>` : ''}
+        </h1>
+        ${poster.strap ? `<p class="ph__strap"><span>${esc(poster.strap)}</span></p>` : ''}
+${(ev.partners || []).length ? `        <div class="ph__logos${ev.partners.length + (ev.showFullVolumeLogo ? 1 : 0) > 2 ? ' ph__logos--many' : ''}">
+          <span class="ph__logos-label">${esc(ev.partnersLabel || 'Presented by')}</span>
+          <i class="ph__logos-rule" aria-hidden="true"></i>
+${ev.partners.map((pt) => `          <img src="${esc(pt.logo)}" alt="${esc(pt.name)}"${pt.scale ? ` style="--s:${Number(pt.scale)}"` : ''}>`).join('\n          <i aria-hidden="true"></i>\n')}${ev.showFullVolumeLogo ? `
+          <i aria-hidden="true"></i>
+          <svg class="logo__img" viewBox="0 0 582 300" role="img" aria-label="Full Volume"><use href="#i-logo"/></svg>` : ''}
+        </div>` : ''}
+        <div class="ph__actions">
+          <a class="btn btn--tan btn--lg" href="${cta.href}"${ctaAttrs}>${esc(cta.label)} <svg aria-hidden="true"><use href="#i-up"/></svg></a>
+          <a class="btn btn--ghost btn--lg" href="#dates">${many ? 'See tour dates' : 'Date and venue'}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About the event: carries the rest of the details -->
+    <section class="section section--black ev-about-wrap" id="about" aria-labelledby="about-title">
+      <div class="wrap ev-about">
+        <div>
+          <p class="eyebrow eyebrow--tan" data-reveal>${esc(ev.name)}</p>
+          <h2 class="h2" id="about-title" data-reveal>${esc(ev.about.heading)}</h2>
+${ev.tagline ? `          <p class="ev-about__tagline" data-reveal>${esc(ev.tagline)}</p>
+` : ''}        </div>
+        <div class="ev-about__copy">
+          <dl class="ev-facts" data-reveal>
+            <div><dt>When</dt><dd>${esc(ev.dateLabel)}</dd></div>
+            <div><dt>Where</dt><dd>${esc(ev.locationLabel)}</dd></div>
+            <div><dt>Tickets</dt><dd>${esc(ev.tickets.status)}</dd></div>
+          </dl>
+${ev.about.paragraphs.map((p, i) => `          <p class="${i === 0 ? 'lede' : 'body'}" data-reveal>${esc(p)}</p>`).join('\n')}
+        </div>
+      </div>
+    </section>
+
+${ev.bio ? `    <!-- About the talent -->
+    <section class="section section--cream" aria-labelledby="bio-title">
+      <div class="wrap ev-bio">
+${ev.bio.image ? `        <figure class="ev-bio__media" data-reveal><img src="${esc(ev.bio.image)}" alt="${esc(ev.bio.imageAlt || '')}" loading="lazy" decoding="async"></figure>
+` : ''}        <div class="ev-bio__copy">
+          ${ev.bio.eyebrow ? `<p class="eyebrow" data-reveal>${esc(ev.bio.eyebrow)}</p>` : ''}
+          <h2 class="h2" id="bio-title" data-reveal>${esc(ev.bio.heading)}</h2>
+${ev.bio.paragraphs.map((p, i) => `          <p class="${i === 0 ? 'lede' : 'body'}" data-reveal>${esc(p)}</p>`).join('\n')}
+          <a class="btn btn--ink btn--lg" href="${cta.href}"${ctaAttrs} data-reveal>${esc(cta.label)} <svg aria-hidden="true"><use href="#i-up"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+` : ''}    <!-- Dates. Dark when it follows the light bio section, light otherwise. -->
+    <section class="section section--${ev.bio ? 'ink' : 'cream'}" id="dates" aria-labelledby="dates-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow${ev.bio ? ' eyebrow--tan' : ''}" data-reveal>${esc(ev.dateLabel)}</p>
+          <h2 class="h2" id="dates-title" data-reveal>${esc(ev.datesHeading || (many ? 'Tour dates' : 'Date and venue'))}</h2>
+        </header>
+        <ol class="stops${many ? ' stops--wide' : ''}">
+${stops}
+        </ol>
+${(ev.notes || []).length ? `        <ul class="ev-notes" data-reveal>
+${ev.notes.map((n) => `          <li>${esc(n)}</li>`).join('\n')}
+        </ul>
+` : ''}      </div>
+    </section>
+
+${ev.form ? formSection(ev, many) : ''}  </main>
 
 ${footer()}`;
 };

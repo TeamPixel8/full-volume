@@ -51,7 +51,7 @@ npm run build:events
 
 That writes `events/index.html` (the listing at `/events`) and `events/<slug>.html` (each event at `/events/<slug>`). The generated files are committed, so Vercel still deploys with no build step.
 
-**Add an event:** copy `content/events/sheheryar-munawar.json`, give it a new `slug` and content, run the command, commit.
+**Add an event:** copy an existing file in `content/events/`, give it a new `slug` and content, run the command, commit. `sheheryar-munawar.json` is a multi-city tour with a ticket signup form; `mo-amer.json` is a single show with a live ticket link, a bio section and no form.
 
 **Fields worth knowing:**
 
@@ -66,6 +66,11 @@ That writes `events/index.html` (the listing at `/events`) and `events/<slug>.ht
 | `tickets.url` | Set to the ticket page to make the main Buy tickets buttons go there. While `null`, they scroll to the form |
 | `stops[].ticketUrl` | Per-city ticket link. While `null`, that city's button scrolls to the form with the city filled in |
 | `stops[].venue` | Shown beside the date once set |
+| `imageTop`, `imageTopMobile`, `imageZoom` | Fine-tune the hero photo: how far down it starts (as a fraction of its width) and how large it is |
+| `bio` | Optional "about the talent" section with a photo: `eyebrow`, `heading`, `paragraphs`, `image` |
+| `stops[].dateText`, `time`, `address` | Optional wording for the date, a show time, and a street address shown under the venue |
+| `notes` | Optional short notes listed under the dates (ticket terms, seating) |
+| `form` | Set to `null` for an event with no form |
 | `draft` | `true` keeps the page out of search engines and the sitemap |
 
 One stop makes a single-date event (no city dropdown); several make a tour.

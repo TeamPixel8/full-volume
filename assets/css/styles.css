@@ -1250,7 +1250,7 @@ button { cursor: pointer; }
   --black: #141414;
   --amber: #a76721;
   --img-w: 200vw;
-  --img-top: calc(var(--img-w) * -0.11);
+  --img-top: calc(var(--img-w) * var(--top-m, -0.11));
   /* Where the poster text starts: low on the photo, but high enough that the
      title and band still land inside the first screen. */
   --text-h: 9.5rem; /* overline to the bottom of the band */
@@ -1284,7 +1284,7 @@ button { cursor: pointer; }
   position: absolute;
   top: var(--img-top);
   left: 50%;
-  width: var(--img-w);
+  width: calc(var(--img-w) * var(--zoom, 1));
   max-width: none;
   height: auto;
   transform: translateX(calc(var(--focus-x) * -1));
@@ -1418,14 +1418,26 @@ button { cursor: pointer; }
   letter-spacing: 0.28em;
   text-transform: uppercase;
 }
-.ph__logos img { height: clamp(4rem, 10vw, 5.5rem); width: auto; }
+.ph__logos img { height: calc(clamp(4rem, 10vw, 5.5rem) * var(--s, 1)); width: auto; }
 .ph__logos i { width: 1px; height: clamp(3.5rem, 8vw, 4.75rem); background: rgba(239, 234, 224, 0.6); }
 .ph__logos .logo__img { height: clamp(3.25rem, 8vw, 4.5rem); }
+.ph__logos-label { white-space: nowrap; }
+/* Three or more logos: the label moves above the row before things get tight. */
+@media (max-width: 899px) {
+  .ph__logos--many { flex-wrap: wrap; row-gap: 0.9rem; }
+  .ph__logos--many .ph__logos-label { flex-basis: 100%; }
+  .ph__logos--many .ph__logos-rule { display: none; }
+}
 /* On phones the label sits on its own line above the logos. */
 @media (max-width: 599px) {
   .ph__logos { flex-wrap: wrap; row-gap: 0.9rem; }
   .ph__logos-label { flex-basis: 100%; }
   .ph__logos-rule { display: none; }
+  /* Three or more logos: shrink them so the row still fits a phone. */
+  .ph__logos--many { column-gap: 2.6vw; }
+  .ph__logos--many img { height: calc(12vw * var(--s, 1)); }
+  .ph__logos--many i { height: 9vw; }
+  .ph__logos--many .logo__img { height: 9.5vw; }
 }
 .ph__actions { display: grid; gap: 0.75rem; width: 100%; margin-top: clamp(1.5rem, 3vw, 1.9rem); }
 @media (min-width: 560px) {
@@ -1434,7 +1446,7 @@ button { cursor: pointer; }
 @media (min-width: 700px) {
   .ph {
     --img-w: min(100vw, 1200px, 125svh);
-    --img-top: calc(var(--img-w) * -0.15);
+    --img-top: calc(var(--img-w) * var(--top-d, -0.15));
     --text-h: 13.5rem;
     --text-top: max(calc(var(--img-w) * 0.46), min(calc(var(--img-w) * 0.74), calc(100svh - var(--text-h) - 1.75rem)));
   }
@@ -1527,6 +1539,30 @@ button { cursor: pointer; }
   line-height: 1.1;
 }
 .stop__body p { margin-top: 0.3rem; font-size: 0.8125rem; color: var(--on-ink-soft); }
+.stop__body .stop__venue { margin-top: 0.7rem; font-size: 0.9375rem; line-height: 1.5; }
+.stop__venue b { display: block; color: var(--on-ink); font-weight: 600; }
+.section--cream .stop__venue b { color: var(--ink); }
+.ev-notes {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 44rem;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--on-ink-soft);
+}
+.section--cream .ev-notes { color: var(--on-cream-soft); }
+.ev-notes li { position: relative; padding-left: 1.1rem; }
+.ev-notes li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 5px; height: 5px; background: var(--tan); }
+
+.ev-bio { display: grid; gap: clamp(2rem, 5vw, 5rem); }
+.ev-bio__media { overflow: hidden; border-radius: var(--radius); background: var(--ink); }
+.ev-bio__media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.ev-bio__copy { display: grid; gap: 1.5rem; justify-items: start; align-content: center; }
+.ev-bio__copy .lede { font-weight: 500; max-width: 40rem; }
+@media (min-width: 900px) {
+  .ev-bio { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+}
 .stop__cta {
   grid-column: 2;
   display: inline-flex;

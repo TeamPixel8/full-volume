@@ -1,0 +1,78 @@
+{
+  "slug": "mo-amer",
+  "draft": false,
+  "name": "Comedy Night with Mo Amer",
+  "kicker": "Comedy Night with",
+  "headline": "Mo Amer",
+  "tagline": null,
+  "eyebrow": "Friday, December 25, 2026 · Toronto",
+  "dateLabel": "Friday, December 25, 2026 · 8:30 p.m. (EST)",
+  "locationLabel": "John W. Bassett Theatre, Toronto",
+  "image": "/assets/img/events/mo-amer-1440.webp",
+  "imageSmall": "/assets/img/events/mo-amer-960.webp",
+  "imageFocusX": "53%",
+  "imageTop": 0.05,
+  "imageTopMobile": 0.07,
+  "imageZoom": 0.85,
+  "imageAlt": "Mo Amer",
+  "imagePosition": "center 12%",
+  "shareImage": "/assets/img/events/mo-amer-og.jpg",
+  "poster": {
+    "overline": "Comedy Night with",
+    "title": "Mo Amer",
+    "band": "December 25 · Toronto",
+    "strap": "A family friendly comedy special"
+  },
+  "partnersLabel": "Brought to you by",
+  "partners": [
+    {
+      "name": "RIS",
+      "logo": "/assets/img/events/ris.png",
+      "scale": 0.8
+    },
+    {
+      "name": "Muslimi",
+      "logo": "/assets/img/events/muslimi.png",
+      "scale": 0.4
+    }
+  ],
+  "showFullVolumeLogo": true,
+  "tickets": {
+    "label": "Buy tickets",
+    "url": "https://www.tickettailor.com/events/risconvention/2531904",
+    "status": "On sale now"
+  },
+  "about": {
+    "heading": "An evening of laughter.",
+    "paragraphs": [
+      "Join us at RIS for a family friendly comedy special with Mo Amer. Bring your family and friends for an evening of laughter at the John W. Bassett Theatre in the Metro Toronto Convention Centre’s North Building."
+    ]
+  },
+  "bio": {
+    "eyebrow": "The comedian",
+    "heading": "About Mo Amer",
+    "paragraphs": [
+      "Mo Amer is a Palestinian-American stand-up comedian, actor, and writer who turns stories about family, identity, and growing up between cultures into sharp, personal comedy. He co-created and stars in Netflix’s Mo, a semi-autobiographical series inspired by his life as a Palestinian refugee growing up in Houston, Texas. He also appeared in Hulu’s Ramy and brought his signature storytelling to the Netflix stand-up specials The Vagabond and Mohammed in Texas."
+    ],
+    "image": "/assets/img/events/mo-amer-portrait.webp",
+    "imageAlt": "Mo Amer sitting on a leather sofa"
+  },
+  "datesHeading": "Date and venue",
+  "stops": [
+    {
+      "date": "2026-12-25",
+      "dateText": "Friday, December 25, 2026",
+      "time": "Show starts at 8:30 p.m. (EST)",
+      "city": "Toronto, ON",
+      "venue": "John W. Bassett Theatre, Metro Toronto Convention Centre, North Building",
+      "address": "255 Front St W, Toronto, ON M5V 2W6, Canada",
+      "ticketUrl": "https://www.tickettailor.com/events/risconvention/2531904"
+    }
+  ],
+  "notes": [
+    "This show ticket is for entry to the comedy special only. This does not give you access to the RIS Convention.",
+    "Select your seats from the seating map when booking."
+  ],
+  "form": null,
+  "description": "Comedy Night with Mo Amer: a family friendly comedy special at RIS. Friday, December 25, 2026, John W. Bassett Theatre, Metro Toronto Convention Centre, Toronto."
+}
