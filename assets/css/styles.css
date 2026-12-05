@@ -1442,9 +1442,10 @@ button { cursor: pointer; }
 /* A secondary credit under the main logo row, e.g. "Marketing partner". */
 .ph__credit {
   display: flex;
+  flex-direction: column; /* label above the logo */
   align-items: center;
   justify-content: center;
-  gap: 0.9rem;
+  gap: 0.6rem;
   margin-top: clamp(1.1rem, 2.2vw, 1.5rem);
 }
 .ph__credit .ph__logos-label { font-size: 0.6875rem; letter-spacing: 0.24em; color: var(--on-ink-soft); }
