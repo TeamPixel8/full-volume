@@ -29,11 +29,6 @@
       "name": "RIS",
       "logo": "/assets/img/events/ris.png",
       "scale": 0.8
-    },
-    {
-      "name": "Muslimi",
-      "logo": "/assets/img/events/muslimi.png",
-      "scale": 0.4
     }
   ],
   "showFullVolumeLogo": true,
@@ -71,7 +66,8 @@
   ],
   "notes": [
     "This show ticket is for entry to the comedy special only. This does not give you access to the RIS Convention.",
-    "Select your seats from the seating map when booking."
+    "Select your seats from the seating map when booking.",
+    "For any inquiries, please reach out to info@risconvention.com."
   ],
   "form": null,
   "description": "Comedy Night with Mo Amer: a family friendly comedy special at RIS. Friday, December 25, 2026, John W. Bassett Theatre, Metro Toronto Convention Centre, Toronto."
