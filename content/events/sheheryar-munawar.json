@@ -25,6 +25,11 @@
     {
       "name": "Amax Travel",
       "logo": "/assets/img/events/amax-travel.png"
+    },
+    {
+      "name": "Aijaz Aslam",
+      "logo": "/assets/img/events/aijaz-aslam.png",
+      "scale": 1.05
     }
   ],
   "showFullVolumeLogo": true,
