@@ -239,7 +239,7 @@ const eventPage = (ev) => {
     <section class="ph${ev.image ? '' : ' ph--empty'}${poster.kicker ? ' ph--kicker' : ''}${cover ? ' ph--cover' : ''}" aria-labelledby="event-title" style="--focus-x:${esc(ev.imageFocusX || '50%')};--chars:${Math.max(poster.title.length, 6)};--band-chars:${Math.max((poster.band || '').length, 18)}${cover && ev.imageRatio ? `;--ratio:${Number(ev.imageRatio)}` : ''}${ev.accent ? `;--amber:${esc(ev.accent)}` : ''}${ev.accentText ? `;--band-text:${esc(ev.accentText)}` : ''}${ev.imageTop != null ? `;--top-d:${Number(ev.imageTop)}` : ''}${ev.imageTopMobile != null ? `;--top-m:${Number(ev.imageTopMobile)}` : ''}${ev.imageZoom != null ? `;--zoom:${Number(ev.imageZoom)}` : ''}">
 ${ev.image ? `      <div class="ph__backdrop" aria-hidden="true"><img src="${esc(ev.imageSmall || ev.image)}" alt=""></div>
       <div class="ph__photo"><img src="${esc(ev.image)}"${ev.imageSmall ? (cover
-        ? ` srcset="${esc(ev.imageSmall)} 1200w, ${esc(ev.image)} 2000w" sizes="(min-width: 700px) 100vw, 200vw"`
+        ? ` srcset="${(ev.imageSet || [{ src: ev.imageSmall, width: 1200 }, { src: ev.image, width: 2000 }]).map((i) => `${esc(i.src)} ${Number(i.width)}w`).join(', ')}" sizes="(min-width: 700px) 100vw, 200vw"`
         : ` srcset="${esc(ev.imageSmall)} 960w, ${esc(ev.image)} 1440w" sizes="(min-width: 700px) 1200px, 200vw"`) : ''} alt="${esc(ev.imageAlt || ev.headline)}" fetchpriority="high"></div>
       <span class="ph__ring ph__ring--a" aria-hidden="true"></span>
       <span class="ph__ring ph__ring--b" aria-hidden="true"></span>

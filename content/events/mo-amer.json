@@ -11,6 +11,20 @@
   "heroStyle": "cover",
   "image": "/assets/img/events/mo-amer-cover-2000.webp",
   "imageSmall": "/assets/img/events/mo-amer-cover-1200.webp",
+  "imageSet": [
+    {
+      "src": "/assets/img/events/mo-amer-cover-1200.webp",
+      "width": 1200
+    },
+    {
+      "src": "/assets/img/events/mo-amer-cover-2000.webp",
+      "width": 2000
+    },
+    {
+      "src": "/assets/img/events/mo-amer-cover-3200.webp",
+      "width": 3200
+    }
+  ],
   "imageRatio": 0.65,
   "imageFocusX": "50%",
   "accent": "#fc500c",
