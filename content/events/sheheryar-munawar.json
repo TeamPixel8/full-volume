@@ -5,9 +5,9 @@
   "kicker": null,
   "headline": "Sheheryar Munawar",
   "tagline": "A live conversation with Sheheryar Munawar.",
-  "eyebrow": "Amax presents Dar-e-Nijaat Tour · January 2027",
-  "dateLabel": "22 to 31 January 2027",
-  "locationLabel": "7 cities across the USA and Canada",
+  "eyebrow": "Amax presents Dar-e-Nijaat Tour · April 2027",
+  "dateLabel": "16 to 25 April 2027",
+  "locationLabel": "8 cities across the USA and Canada",
   "image": "/assets/img/events/sheheryar-munawar-1440.webp",
   "imageAlt": "Sheheryar Munawar",
   "imageSmall": "/assets/img/events/sheheryar-munawar-960.webp",
@@ -56,43 +56,49 @@
   "datesHeading": "Tour dates",
   "stops": [
     {
-      "date": "2027-01-22",
+      "date": "2027-04-16",
       "city": "Houston, TX",
       "venue": null,
       "ticketUrl": null
     },
     {
-      "date": "2027-01-23",
-      "city": "Columbus, OH",
-      "venue": null,
-      "ticketUrl": null
-    },
-    {
-      "date": "2027-01-24",
+      "date": "2027-04-17",
       "city": "Chicago, IL",
       "venue": null,
       "ticketUrl": null
     },
     {
-      "date": "2027-01-27",
+      "date": "2027-04-18",
+      "city": "Los Angeles, CA",
+      "venue": null,
+      "ticketUrl": null
+    },
+    {
+      "date": "2027-04-19",
+      "city": "San Francisco, CA",
+      "venue": null,
+      "ticketUrl": null
+    },
+    {
+      "date": "2027-04-21",
       "city": "Dallas, TX",
       "venue": null,
       "ticketUrl": null
     },
     {
-      "date": "2027-01-29",
+      "date": "2027-04-23",
+      "city": "Washington, D.C.",
+      "venue": null,
+      "ticketUrl": null
+    },
+    {
+      "date": "2027-04-24",
       "city": "New York, NY",
       "venue": null,
       "ticketUrl": null
     },
     {
-      "date": "2027-01-30",
-      "city": "New Jersey",
-      "venue": null,
-      "ticketUrl": null
-    },
-    {
-      "date": "2027-01-31",
+      "date": "2027-04-25",
       "city": "Toronto, ON",
       "venue": null,
       "ticketUrl": null
@@ -113,5 +119,5 @@
     "sponsorLink": "Want to sponsor the tour? Contact us",
     "sheetUrl": "https://script.google.com/macros/s/AKfycbwJ7EHfVEaHExPBTUCg2PVRk1ugE5TVU_i4h1pHYhQupx5D0tspiZUJ4wsHtWdphll-gA/exec"
   },
-  "description": "Amax presents Dar-e-Nijaat Tour with Sheheryar Munawar: a live conversation in seven cities across the United States and Canada, 22 to 31 January 2027."
+  "description": "Amax presents Dar-e-Nijaat Tour with Sheheryar Munawar: a live conversation in eight cities across the United States and Canada, 16 to 25 April 2027."
 }
