@@ -81,7 +81,7 @@ That writes `events/index.html` (the listing at `/events`) and `events/<slug>.ht
 
 One stop makes a single-date event (no city dropdown); several make a tour.
 
-Each event page has one form, described by the `form` block in its data file (currently a ticket signup: first name, last name, email, phone, city). Optional fields appear when their label is set (`organisationLabel`, `messageLabel`), and `sponsorLink` adds a link to the home page contact form.
+Each event page has one form, described by the `form` block in its data file (currently a ticket signup: first name, last name, email, phone, city). Optional fields appear when their label is set (`organisationLabel`, `messageLabel`), `sponsorLink` adds a link to the home page contact form, and `contactLine` adds a line of text followed by the contact email (`contactEmail`, which defaults to the site inbox).
 
 **Where signups go.** By default the form emails each submission through Web3Forms, the same as the home page form. That is fine for enquiries but poor for collecting a list, and the free plan is capped at a few hundred emails a month. To collect signups as rows in a Google Sheet instead, follow the steps at the top of `docs/ticket-signups-sheet.gs`, then set `form.sheetUrl` in the event's data file and rebuild. With a sheet connected, signups go to the sheet and only fall back to email if the sheet cannot be reached.
 

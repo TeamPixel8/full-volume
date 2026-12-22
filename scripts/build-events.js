@@ -20,7 +20,7 @@ const outDir = path.join(root, 'events');
 const SITE = 'https://www.fullvolumelive.com';
 const FORM_KEY = 'ceda5191-7426-4e77-84bf-3ce47eda93f3'; // Web3Forms, public by design
 const FALLBACK_EMAIL = 'info@fullvolumelive.com';
-const ASSET_V = { css: 23, js: 11 };
+const ASSET_V = { css: 24, js: 11 };
 
 const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -138,6 +138,7 @@ const formSection = (ev, many) => `    <!-- The page's one form. Its wording and
           <h2 class="h2" id="form-title" data-reveal>${esc(ev.form.heading)}</h2>
           <p class="lede" data-reveal>${esc(ev.form.text)}</p>
 ${ev.form.sponsorLink ? `          <p class="ev-aside" data-reveal><a href="/#contact">${esc(ev.form.sponsorLink)} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+` : ''}${ev.form.contactLine ? `          <p class="ev-aside ev-aside--text" data-reveal>${esc(ev.form.contactLine)} <a href="mailto:${esc(ev.form.contactEmail || FALLBACK_EMAIL)}">${esc(ev.form.contactEmail || FALLBACK_EMAIL)}</a></p>
 ` : ''}        </div>
 
         <form class="form" data-form action="https://api.web3forms.com/submit" method="post" novalidate data-reveal
