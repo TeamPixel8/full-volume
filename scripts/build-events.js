@@ -362,6 +362,12 @@ ${footer()}`;
 const events = fs.readdirSync(dataDir)
   .filter((f) => f.endsWith('.json'))
   .map((f) => JSON.parse(fs.readFileSync(path.join(dataDir, f), 'utf8')))
+  // A stop marked "hidden": true stays in the data file but is left off the site.
+  .map((ev) => {
+    const stops = ev.stops.filter((s) => !s.hidden);
+    if (!stops.length) throw new Error(`${ev.slug}: every stop is hidden; an event needs at least one visible stop`);
+    return { ...ev, stops };
+  })
   .sort((a, b) => a.stops[0].date.localeCompare(b.stops[0].date));
 
 fs.mkdirSync(outDir, { recursive: true });

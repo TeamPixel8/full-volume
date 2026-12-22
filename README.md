@@ -66,6 +66,7 @@ That writes `events/index.html` (the listing at `/events`) and `events/<slug>.ht
 | `tickets.url` | Set to the ticket page to make the main Buy tickets buttons go there. While `null`, they scroll to the form |
 | `stops[].ticketUrl` | Per-city ticket link. While `null`, that city's button scrolls to the form with the city filled in |
 | `stops[].venue` | Shown beside the date once set |
+| `stops[].hidden` | `true` keeps the stop in the file but leaves it off the site: the dates list, the city picker and the stop count. Delete the line to show it again |
 | `credits` | Smaller credits under the main logo row, each with a `label` (e.g. "Marketing partner"), `name` and `logo` |
 | `heroStyle` | Leave unset for a portrait photo with the title drawn over it. Set to `cover` for a wide artwork that already contains the title; give `imageRatio` (height ÷ width) and the title is not drawn a second time |
 | `imageSet` | For a `cover` hero: the same artwork at several widths (`src`, `width`), so sharp screens get a larger file. Export covers at roughly 3200 px wide |

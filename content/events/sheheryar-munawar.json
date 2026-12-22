@@ -6,8 +6,8 @@
   "headline": "Sheheryar Munawar",
   "tagline": "A live conversation with Sheheryar Munawar.",
   "eyebrow": "Amax presents Dar-e-Nijaat Tour · April 2027",
-  "dateLabel": "16 to 25 April 2027",
-  "locationLabel": "8 cities across the USA and Canada",
+  "dateLabel": "Sunday, 25 April 2027",
+  "locationLabel": "Toronto · Luxe Convention Centre, Mississauga",
   "image": "/assets/img/events/sheheryar-munawar-1440.webp",
   "imageAlt": "Sheheryar Munawar",
   "imageSmall": "/assets/img/events/sheheryar-munawar-960.webp",
@@ -53,55 +53,62 @@
       "With acclaimed projects including Zindagi Gulzar Hai, Radd, Aye Ishq e Junoon, Pehli Si Mohabbat and Parey Hut Love, Sheheryar has built a devoted following. Now, fans across the United States and Canada have the opportunity to see him in person."
     ]
   },
-  "datesHeading": "Tour dates",
   "stops": [
     {
       "date": "2027-04-16",
       "city": "Houston, TX",
       "venue": null,
-      "ticketUrl": null
+      "ticketUrl": null,
+      "hidden": true
     },
     {
       "date": "2027-04-17",
       "city": "Chicago, IL",
       "venue": null,
-      "ticketUrl": null
+      "ticketUrl": null,
+      "hidden": true
     },
     {
       "date": "2027-04-18",
       "city": "Los Angeles, CA",
       "venue": null,
-      "ticketUrl": null
+      "ticketUrl": null,
+      "hidden": true
     },
     {
       "date": "2027-04-19",
       "city": "San Francisco, CA",
       "venue": null,
-      "ticketUrl": null
+      "ticketUrl": null,
+      "hidden": true
     },
     {
       "date": "2027-04-21",
       "city": "Dallas, TX",
       "venue": null,
-      "ticketUrl": null
+      "ticketUrl": null,
+      "hidden": true
     },
     {
       "date": "2027-04-23",
       "city": "Washington, D.C.",
       "venue": null,
-      "ticketUrl": null
+      "ticketUrl": null,
+      "hidden": true
     },
     {
       "date": "2027-04-24",
       "city": "New York, NY",
       "venue": null,
-      "ticketUrl": null
+      "ticketUrl": null,
+      "hidden": true
     },
     {
       "date": "2027-04-25",
       "city": "Toronto, ON",
-      "venue": null,
-      "ticketUrl": null
+      "venue": "Luxe Convention Centre",
+      "ticketUrl": null,
+      "address": "5787 Hurontario St, Mississauga, ON"
     }
   ],
   "form": {
@@ -109,15 +116,15 @@
     "kind": "Ticket signup",
     "eyebrow": "Tickets",
     "heading": "Be first in line.",
-    "text": "Tickets go on sale soon. Leave your details and we’ll let you know the moment your city is live.",
+    "text": "Tickets go on sale soon. Leave your details and we’ll let you know the moment they’re live.",
     "emailPlaceholder": "you@email.com",
     "cityLabel": "Your city",
     "submitLabel": "Tell me when tickets go on sale",
     "note": "We’ll only use your details to tell you when tickets for this tour go on sale.",
-    "success": "You’re on the list. We’ll be in touch as soon as tickets for your city go on sale.",
+    "success": "You’re on the list. We’ll be in touch as soon as tickets go on sale.",
     "subject": "Ticket signup",
     "sponsorLink": "Want to sponsor the tour? Contact us",
     "sheetUrl": "https://script.google.com/macros/s/AKfycbwJ7EHfVEaHExPBTUCg2PVRk1ugE5TVU_i4h1pHYhQupx5D0tspiZUJ4wsHtWdphll-gA/exec"
   },
-  "description": "Amax presents Dar-e-Nijaat Tour with Sheheryar Munawar: a live conversation in eight cities across the United States and Canada, 16 to 25 April 2027."
+  "description": "Amax presents Dar-e-Nijaat Tour with Sheheryar Munawar: a live conversation at Luxe Convention Centre, Toronto, on Sunday 25 April 2027."
 }
