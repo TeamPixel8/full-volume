@@ -20,7 +20,7 @@ const outDir = path.join(root, 'events');
 const SITE = 'https://www.fullvolumelive.com';
 const FORM_KEY = 'ceda5191-7426-4e77-84bf-3ce47eda93f3'; // Web3Forms, public by design
 const FALLBACK_EMAIL = 'info@fullvolumelive.com';
-const ASSET_V = { css: 24, js: 11 };
+const ASSET_V = { css: 25, js: 11 };
 
 const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -130,6 +130,9 @@ const media = (ev, cls) => (ev.image
   : `<div class="${cls} is-empty" role="img" aria-label="${esc(ev.name)}"><span>${esc(ev.headline)}</span></div>`);
 
 // The event page's one form. Its wording and optional fields come from the event's data file.
+// Turns any email address in already-escaped text into a mailto link.
+const linkEmails = (html) => html.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g, (m) => `<a href="mailto:${m}">${m}</a>`);
+
 const formSection = (ev, many) => `    <!-- The page's one form. Its wording and optional fields come from the event's data file. -->
     <section class="section section--tan contact" id="${esc(ev.form.id || 'enquire')}" aria-labelledby="form-title">
       <div class="wrap contact__grid">
@@ -311,7 +314,7 @@ ${ev.bio.paragraphs.map((p, i) => `          <p class="${i === 0 ? 'lede' : 'bod
         <ol class="stops${many ? ' stops--wide' : ''}">
 ${stops}
         </ol>
-${(ev.notes || []).length ? `        <p class="ev-notes" data-reveal>${esc(ev.notes.join(' '))}</p>
+${(ev.notes || []).length ? `        <p class="ev-notes" data-reveal>${linkEmails(esc(ev.notes.join(' ')))}</p>
 ` : ''}      </div>
     </section>
 

@@ -42,8 +42,8 @@
   ],
   "tickets": {
     "label": "Buy tickets",
-    "url": null,
-    "status": "On sale soon",
+    "url": "https://www.eventbrite.com/e/sheheryar-unscripted-tickets-2007684577617?aff=oddtdtcreator",
+    "status": "On sale now",
     "soonLabel": "Tickets soon"
   },
   "about": {
@@ -107,11 +107,13 @@
       "date": "2027-04-25",
       "city": "Toronto, ON",
       "venue": "Luxe Convention Centre",
-      "ticketUrl": null,
-      "address": "5787 Hurontario St, Mississauga, ON"
+      "ticketUrl": "https://www.eventbrite.com/e/sheheryar-unscripted-tickets-2007684577617?aff=oddtdtcreator",
+      "address": "5787 Hurontario St, Mississauga, ON",
+      "time": "6:00 p.m. (EDT)"
     }
   ],
-  "form": {
+  "description": "Amax presents Dar-e-Nijaat Tour with Sheheryar Munawar: a live conversation at Luxe Convention Centre, Toronto, on Sunday 25 April 2027.",
+  "formWhenNotOnSale": {
     "id": "tickets",
     "kind": "Ticket signup",
     "eyebrow": "Tickets",
@@ -126,5 +128,8 @@
     "sheetUrl": "https://script.google.com/macros/s/AKfycbwJ7EHfVEaHExPBTUCg2PVRk1ugE5TVU_i4h1pHYhQupx5D0tspiZUJ4wsHtWdphll-gA/exec",
     "contactLine": "For tickets or sponsorship, contact"
   },
-  "description": "Amax presents Dar-e-Nijaat Tour with Sheheryar Munawar: a live conversation at Luxe Convention Centre, Toronto, on Sunday 25 April 2027."
+  "form": null,
+  "notes": [
+    "For tickets or sponsorship, contact info@fullvolumelive.com."
+  ]
 }

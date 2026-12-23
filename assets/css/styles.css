@@ -1600,6 +1600,8 @@ button { cursor: pointer; }
   color: var(--on-ink-soft);
 }
 .section--cream .ev-notes { color: var(--on-cream-soft); }
+.ev-notes a { font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+.section--cream .ev-notes a { color: var(--on-cream, #211f1d); }
 
 .ev-bio { display: grid; gap: clamp(2rem, 5vw, 5rem); }
 .ev-bio__media { overflow: hidden; border-radius: var(--radius); background: var(--ink); }
