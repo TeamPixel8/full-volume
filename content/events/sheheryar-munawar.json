@@ -30,6 +30,11 @@
       "name": "Aijaz Aslam",
       "logo": "/assets/img/events/aijaz-aslam.png",
       "scale": 1.05
+    },
+    {
+      "name": "Qissa Entertainment",
+      "logo": "/assets/img/events/qissa-entertainment.png",
+      "scale": 0.8
     }
   ],
   "showFullVolumeLogo": true,
